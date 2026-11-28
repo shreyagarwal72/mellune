@@ -19,9 +19,7 @@ private fun TextStyle.withTallerLineHeight(extraSp: Float = 2f): TextStyle {
     return copy(lineHeight = next)
 }
 
-/**
- * Shared semantic typography role layer matching Spectra's M3E hierarchy.
- */
+// Shared semantic typography role layer matching Spectra's M3E hierarchy.
 object M3EText {
     val rowTitle: TextStyle
         @Composable

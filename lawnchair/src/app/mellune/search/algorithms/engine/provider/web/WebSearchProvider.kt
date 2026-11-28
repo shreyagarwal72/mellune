@@ -5,26 +5,18 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import kotlinx.coroutines.flow.Flow
 
-/**
- * A clean interface for any provider that can fetch web search suggestions.
- */
+// A clean interface for any provider that can fetch web search suggestions.
 interface WebSearchProvider {
 
-    /**
-     * Human-readable label used by the preference UI
-     */
+    // Human-readable label used by the preference UI
     @get:StringRes
     val label: Int
 
-    /**
-     * Icon resource used by the drawer search bar
-     */
+    // Icon resource used by the drawer search bar
     @get:DrawableRes
     val iconRes: Int
 
-    /**
-     * A unique, stable ID for this provider (e.g., "google", "duckduckgo", "custom").
-     */
+    // A unique, stable ID for this provider (e.g., "google", "duckduckgo", "custom").
     val id: String
 
     fun configure(context: Context): WebSearchProvider = this

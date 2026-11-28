@@ -21,10 +21,7 @@ import app.mellune.ui.m3e.sliders.FancySlider
 import app.mellune.ui.m3e.sliders.fancyThumbShape
 import kotlin.math.roundToInt
 
-/**
- * Spectra-style Material 3 Expressive FancySlider with chunky pill track,
- * tick dots, and a 1080-degree rotating star thumb.
- */
+// Spectra-style Material 3 Expressive FancySlider with chunky pill track, tick dots, and a 1080-degree rotating star thumb.
 @Composable
 fun MelluneSlider(
     value: Float,

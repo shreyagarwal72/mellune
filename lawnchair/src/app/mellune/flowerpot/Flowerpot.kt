@@ -28,9 +28,7 @@ import com.android.launcher3.model.data.AppInfo
 import java.io.InputStream
 import java.util.Locale
 
-/**
- * A ruleset for an app category
- */
+// A ruleset for an app category
 class Flowerpot(private val context: Context, val name: String, private val loader: Flowerpot.() -> Unit) {
 
     val displayName: String by lazy {
@@ -64,38 +62,28 @@ class Flowerpot(private val context: Context, val name: String, private val load
         return apps.categorizedApps.toSortedMap()
     }
 
-    /**
-     * Load all data from
-     */
+    // Load all data from
     private fun loadFromInputStream(inputStream: InputStream) {
         rules.addAll(FlowerpotReader(inputStream).readRules())
     }
 
     companion object {
-        /**
-         * Load a flowerpot from an assets file
-         */
+        // Load a flowerpot from an assets file
         fun fromAssets(context: Context, path: String, name: String): Flowerpot {
             return Flowerpot(context, name) {
                 loadFromInputStream(context.assets.open(path))
             }
         }
 
-        /**
-         * The current Flowerpot format version
-         */
+        // The current Flowerpot format version
         const val VERSION_CURRENT = Version.AZALEA
 
-        /**
-         * List of all currently supported versions
-         */
+        // List of all currently supported versions
         val SUPPORTED_VERSIONS = arrayOf(
             VERSION_CURRENT,
         )
 
-        /**
-         * Path relative to assets/ to the directory containing the shipped flowerpot files
-         */
+        // Path relative to assets/ to the directory containing the shipped flowerpot files
         const val ASSETS_PATH = "flowerpot"
 
         private fun beautifyName(name: String): String {
@@ -113,9 +101,7 @@ class Flowerpot(private val context: Context, val name: String, private val load
         const val AZALEA = 1
     }
 
-    /**
-     * Class used to interact with Pots as a whole, load hem
-     */
+    // Class used to interact with Pots as a whole, load hem
     class Manager private constructor(private val context: Context) {
 
         private val pots = mutableMapOf<String, Flowerpot>()
@@ -124,9 +110,7 @@ class Flowerpot(private val context: Context, val name: String, private val load
             loadAssets()
         }
 
-        /**
-         * Load flowerpot files located in assets/
-         */
+        // Load flowerpot files located in assets/
         private fun loadAssets() {
             context.assets.list(ASSETS_PATH)?.forEach {
                 pots.getOrPut(it) {

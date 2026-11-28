@@ -131,9 +131,7 @@ private fun resolveBloomColorRole(
     }
 }
 
-/**
- * Ambient Material 3 Expressive bloom page background modeled after Spectra.
- */
+// Ambient Material 3 Expressive bloom page background modeled after Spectra.
 @Composable
 fun M3EPageBackground(
     pageKey: String = "mellune_page",

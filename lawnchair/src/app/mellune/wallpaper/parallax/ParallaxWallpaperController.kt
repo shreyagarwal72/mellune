@@ -19,20 +19,20 @@ object ParallaxWallpaperController {
     const val EXTRA_TARGET = "target"
     const val EXTRA_DURATION_MS = "duration_ms"
 
-    /** [EXTRA_FROM] value meaning "continue from wherever the wallpaper currently is". */
+    // [EXTRA_FROM] value meaning "continue from wherever the wallpaper currently is".
     const val FROM_CURRENT = -1f
 
     fun component(context: Context) =
         ComponentName(context.packageName, MelluneParallaxWallpaperService::class.java.name)
 
-    /** True when Mellune's parallax live wallpaper is the active home wallpaper. */
+    // True when Mellune's parallax live wallpaper is the active home wallpaper.
     fun isActive(context: Context): Boolean = runCatching {
         val info = WallpaperManager.getInstance(context).wallpaperInfo ?: return false
         info.packageName == context.packageName &&
             info.serviceName == MelluneParallaxWallpaperService::class.java.name
     }.getOrDefault(false)
 
-    /** Intent that asks the system to preview/apply the parallax live wallpaper. */
+    // Intent that asks the system to preview/apply the parallax live wallpaper.
     fun applyIntent(context: Context): Intent =
         Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
             .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, component(context))

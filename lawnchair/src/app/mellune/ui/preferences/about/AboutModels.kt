@@ -105,13 +105,13 @@ data class Link(
  * from hidden to downloaded, including intermediate states like checking and downloading.
  */
 sealed interface UpdateState {
-    /** The update checker is hidden, typically because it's not a nightly build or update checking is disabled. */
+    // The update checker is hidden, typically because it's not a nightly build or update checking is disabled.
     data object Hidden : UpdateState
 
-    /** The update checker is currently checking for updates. */
+    // The update checker is currently checking for updates.
     data object Checking : UpdateState
 
-    /** The application is up to date, no new updates available. */
+    // The application is up to date, no new updates available.
     data object UpToDate : UpdateState
 
     /**
@@ -134,13 +134,13 @@ sealed interface UpdateState {
      */
     data class Downloaded(val file: File) : UpdateState
 
-    /** An update download has failed. */
+    // An update download has failed.
     data object Failed : UpdateState
 
-    /** An major update has detected. */
+    // An major update has detected.
     data class MajorUpdate(val file: File) : UpdateState
 
-    /** An major update has detected. */
+    // An major update has detected.
     data class Disabled(val reason: UpdateDisabledReason) : UpdateState
 }
 
@@ -151,7 +151,7 @@ sealed interface UpdateState {
  * @property MAJOR_IS_NEWER Disabled because of current build major version is higher than what is currently offered by updater source.
  */
 enum class UpdateDisabledReason {
-    /** Disabled because of current build major version is higher than what is currently offered by updater source. */
+    // Disabled because of current build major version is higher than what is currently offered by updater source.
     MAJOR_IS_NEWER,
 }
 

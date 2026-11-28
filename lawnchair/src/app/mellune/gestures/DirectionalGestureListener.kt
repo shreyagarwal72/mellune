@@ -99,7 +99,7 @@ abstract class DirectionalGestureListener(ctx: Context?) : OnTouchListener {
     open fun onActionUp(handled: Boolean) {}
 
     companion object {
-        /**  We dampen the velocity slightly so the icon doesn't fly off-screen */
+        // We dampen the velocity slightly so the icon doesn't fly off-screen
         const val VELOCITY_FACTOR = 0.5f
 
         const val TRANSLATION_FACTOR = 0.05f

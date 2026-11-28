@@ -234,9 +234,7 @@ private fun ModifyCustomIconShapePreference(
     )
 }
 
-/**
- * Draws a preview of an [IconShape].
- */
+// Draws a preview of an [IconShape].
 @Composable
 fun IconShapePreview(
     iconShape: IconShape,

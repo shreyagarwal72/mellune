@@ -22,10 +22,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Paused mode is not supported on Marshmallow because the MediaSession is missing
- * notifications. Without this information, it is impossible to hide on stop.
- */
+// Paused mode is not supported on Marshmallow because the MediaSession is missing notifications. Without this information, it is impossible to hide on stop.
 public class MediaListener extends MediaController.Callback {
     private static final String TAG = "MediaListener";
 
@@ -146,9 +143,7 @@ public class MediaListener extends MediaController.Callback {
         return controllers;
     }
 
-    /**
-     * Events that refresh the current handler.
-     */
+    // Events that refresh the current handler.
     public void onPlaybackStateChanged(PlaybackState state) {
         super.onPlaybackStateChanged(state);
         updateTracking();

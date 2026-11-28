@@ -39,9 +39,7 @@ class IconFrame @JvmOverloads constructor(
         )
     }
 
-    /**
-     * Convert dp to pixels for consistent padding across devices.
-     */
+    // Convert dp to pixels for consistent padding across devices.
     private fun Int.dpToPx(context: Context): Int {
         val density = context.resources.displayMetrics.density
         return (this * density).toInt()

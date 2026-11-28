@@ -187,7 +187,7 @@ class MelluneParallaxWallpaperService : WallpaperService() {
             loadedVersion = version
         }
 
-        /** Soft vertical gradient so the wallpaper is never black before a photo is chosen. */
+        // Soft vertical gradient so the wallpaper is never black before a photo is chosen.
         private fun fallbackPhoto(): Bitmap {
             val bmp = Bitmap.createBitmap(512, 1024, Bitmap.Config.ARGB_8888)
             val paint = Paint().apply {
@@ -291,7 +291,7 @@ class MelluneParallaxWallpaperService : WallpaperService() {
     }
 
     private companion object {
-        /** Gravity-component change (~20 degrees) that maps to full camera travel. */
+        // Gravity-component change (~20 degrees) that maps to full camera travel.
         const val TILT_RANGE = 0.35f
     }
 }

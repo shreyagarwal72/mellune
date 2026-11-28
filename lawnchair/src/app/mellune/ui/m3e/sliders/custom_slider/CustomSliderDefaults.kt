@@ -50,16 +50,11 @@ import app.mellune.ui.m3e.sliders.rememberRipple
 import app.mellune.ui.m3e.sliders.ShapeDefaults
 import app.mellune.ui.m3e.sliders.materialShadow
 
-/**
- * Object to hold defaults used by [CustomSlider]
- */
+// Object to hold defaults used by [CustomSlider]
 @Stable
 object CustomSliderDefaults {
 
-    /**
-     * Creates a [CustomSliderColors] that represents the different colors used in parts of the
-     * [CustomSlider] in different states.
-     */
+    // Creates a [CustomSliderColors] that represents the different colors used in parts of the [CustomSlider] in different states.
     @Composable
     fun colors() = colors(
         activeTickColor = MaterialTheme.colorScheme.inverseSurface,

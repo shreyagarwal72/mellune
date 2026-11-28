@@ -33,41 +33,23 @@ import kotlinx.parcelize.Parcelize
  */
 @Parcelize
 data class SearchActionCompat(
-    /**
-     * Returns the unique id of this object.
-     */
+    // Returns the unique id of this object.
     val id: String,
-    /**
-     * Returns a title representing the action.
-     */
+    // Returns a title representing the action.
     val title: CharSequence,
-    /**
-     * Returns an icon representing the action.
-     */
+    // Returns an icon representing the action.
     val icon: Icon?,
-    /**
-     * Returns a subtitle representing the action.
-     */
+    // Returns a subtitle representing the action.
     val subtitle: CharSequence?,
-    /**
-     * Returns a content description representing the action.
-     */
+    // Returns a content description representing the action.
     val contentDescription: CharSequence?,
-    /**
-     * Returns the action intent.
-     */
+    // Returns the action intent.
     val pendingIntent: PendingIntent?,
-    /**
-     * Returns the intent.
-     */
+    // Returns the intent.
     val intent: Intent?,
-    /**
-     * Returns the user handle.
-     */
+    // Returns the user handle.
     val userHandle: UserHandle?,
-    /**
-     * Returns the extra bundle for this object.
-     */
+    // Returns the extra bundle for this object.
     val extras: Bundle?,
 ) : Parcelable {
 
@@ -110,58 +92,42 @@ data class SearchActionCompat(
         private var userHandle: UserHandle? = null
         private var extras: Bundle? = null
 
-        /**
-         * Sets the icon.
-         */
+        // Sets the icon.
         fun setIcon(icon: Icon?) = apply {
             this.icon = icon
         }
 
-        /**
-         * Sets the subtitle.
-         */
+        // Sets the subtitle.
         fun setSubtitle(subtitle: CharSequence?) = apply {
             this.subtitle = subtitle
         }
 
-        /**
-         * Sets the content description.
-         */
+        // Sets the content description.
         fun setContentDescription(contentDescription: CharSequence?) = apply {
             this.contentDescription = contentDescription
         }
 
-        /**
-         * Sets the pending intent.
-         */
+        // Sets the pending intent.
         fun setPendingIntent(pendingIntent: PendingIntent?) = apply {
             this.pendingIntent = pendingIntent
         }
 
-        /**
-         * Sets the user handle.
-         */
+        // Sets the user handle.
         fun setUserHandle(userHandle: UserHandle?) = apply {
             this.userHandle = userHandle
         }
 
-        /**
-         * Sets the intent.
-         */
+        // Sets the intent.
         fun setIntent(intent: Intent?) = apply {
             this.intent = intent
         }
 
-        /**
-         * Sets the extra.
-         */
+        // Sets the extra.
         fun setExtras(extras: Bundle?) = apply {
             this.extras = extras
         }
 
-        /**
-         * Builds a new SearchActionCompat instance.
-         */
+        // Builds a new SearchActionCompat instance.
         fun build(): SearchActionCompat = SearchActionCompat(
             id,
             title,

@@ -48,9 +48,7 @@ private val HeaderShape = smoothRoundedShape(
     bottomStart = 36.dp,
 )
 
-/**
- * Material 3 Expressive Header modeled after Spectra's ExpressiveHeader.
- */
+// Material 3 Expressive Header modeled after Spectra's ExpressiveHeader.
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun M3EExpressiveHeader(

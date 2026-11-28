@@ -38,9 +38,7 @@ import com.android.systemui.shared.system.BlurUtils
 import com.patrykmichalik.opto.domain.Preference
 import kotlinx.coroutines.launch
 
-/**
- * A screen to house unfinished preferences and debug flags
- */
+// A screen to house unfinished preferences and debug flags
 @Composable
 fun DebugMenuPreferences(
     modifier: Modifier = Modifier,

@@ -52,13 +52,9 @@ import androidx.compose.ui.node.Ref
 import androidx.compose.ui.platform.debugInspectorInfo
 import androidx.compose.ui.unit.LayoutDirection
 
-/**
- * Contains default values used by [Modifier.placeholder] and [PlaceholderHighlight].
- */
+// Contains default values used by [Modifier.placeholder] and [PlaceholderHighlight].
 object PlaceholderDefaults {
-    /**
-     * The default [InfiniteRepeatableSpec] to use for [fade].
-     */
+    // The default [InfiniteRepeatableSpec] to use for [fade].
     val fadeAnimationSpec: InfiniteRepeatableSpec<Float> by lazy {
         infiniteRepeatable(
             animation = tween(delayMillis = 200, durationMillis = 600),
@@ -66,9 +62,7 @@ object PlaceholderDefaults {
         )
     }
 
-    /**
-     * The default [InfiniteRepeatableSpec] to use for [shimmer].
-     */
+    // The default [InfiniteRepeatableSpec] to use for [shimmer].
     val shimmerAnimationSpec: InfiniteRepeatableSpec<Float> by lazy {
         infiniteRepeatable(
             animation = tween(durationMillis = 1700, delayMillis = 200),

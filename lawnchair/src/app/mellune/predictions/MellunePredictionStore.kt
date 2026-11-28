@@ -66,11 +66,7 @@ class MellunePredictionStore(
         cache.filter { it.isNotEmpty() }
     }
 
-    /**
-     * Returns entries ranked by most recent order.
-     *
-     * This is only useful for store with ordered mode.
-     */
+    // Returns entries ranked by most recent order. This is only useful for store with ordered mode.
     fun getRanked(): List<String> = synchronized(lock) {
         cache
             .filter { it.isNotEmpty() }
@@ -81,9 +77,7 @@ class MellunePredictionStore(
             .map { it.key }
     }
 
-    /**
-     * Removes entries whose package is no longer installed.
-     */
+    // Removes entries whose package is no longer installed.
     fun pruneUninstalled(pm: PackageManager) {
         synchronized(lock) {
             val changed = cache.removeAll { key ->
@@ -94,11 +88,7 @@ class MellunePredictionStore(
         }
     }
 
-    /**
-     * Replaces all entries with the given set.
-     *
-     * Useful for bulk updates (e.g. resetting dismissed apps from the UI).
-     */
+    // Replaces all entries with the given set. Useful for bulk updates (e.g. resetting dismissed apps from the UI).
     fun setEntries(entries: Collection<String>) {
         synchronized(lock) {
             cache = entries.filter { it.isNotEmpty() }.toMutableList()

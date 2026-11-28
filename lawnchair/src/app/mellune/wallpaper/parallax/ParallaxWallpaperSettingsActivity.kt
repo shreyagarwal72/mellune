@@ -15,7 +15,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.android.launcher3.R
 
-/** Small settings screen for the parallax wallpaper, also reachable from the system picker. */
+// Small settings screen for the parallax wallpaper, also reachable from the system picker.
 class ParallaxWallpaperSettingsActivity : ComponentActivity() {
 
     private val picker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->

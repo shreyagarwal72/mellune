@@ -15,14 +15,10 @@ val isNothingOs = checkNothingStock()
 
 val isAndroidBaklavaInitial = checkGenericBaklavaInitial()
 
-/** Generic check to identify if the device is using Android 15 QPR1 build.
- *
- * (excluding Developer Preview/Beta/Milestone Stability build) */
+// Generic check to identify if the device is using Android 15 QPR1 build. (excluding Developer Preview/Beta/Milestone Stability build)
 val isAndroidVFirstQuarterlyRelease = checkGenericVFirstQuarterlyRelease()
 
-/** Generic check to identify if the device is using Android 15 Initial build.
- *
- * (excluding Developer Preview/Beta/Milestone Stability build) */
+// Generic check to identify if the device is using Android 15 Initial build. (excluding Developer Preview/Beta/Milestone Stability build)
 val isAndroidVInitial = checkGenericVInitial()
 
 private fun checkOnePlusStock(): Boolean = when {

@@ -257,25 +257,15 @@ fun preferenceManager() = PreferenceManager.getInstance(LocalContext.current)
  * @param hotseatColumnsUnfolded The amount of column the dock can contain when unfolded (foldables only)
  */
 data class LayoutConfig(
-    /**
-     * Hotseat columns refer to the amount of column the dock can contain.
-     * For foldables, this is the folded (closed) state.
-     */
+    // Hotseat columns refer to the amount of column the dock can contain. For foldables, this is the folded (closed) state.
     val hotseatColumns: Int,
 
-    /**
-     * Workspace columns refer to the amount of column the home screen can contain.
-     */
+    // Workspace columns refer to the amount of column the home screen can contain.
     val workspaceColumns: Int,
 
-    /**
-     * Workspace rows refer to the amount of row the home screen can contain.
-     */
+    // Workspace rows refer to the amount of row the home screen can contain.
     val workspaceRows: Int,
 
-    /**
-     * Hotseat columns when the foldable is in unfolded (opened) state.
-     * For non-foldable devices, this must be equals to [hotseatColumns].
-     */
+    // Hotseat columns when the foldable is in unfolded (opened) state. For non-foldable devices, this must be equals to [hotseatColumns].
     val hotseatColumnsUnfolded: Int = hotseatColumns,
 )

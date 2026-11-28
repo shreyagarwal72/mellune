@@ -18,9 +18,7 @@ class MelluneProcessInitializer(context: Context) : QuickstepProcessInitializer(
     }
 
     companion object {
-        /**
-         * Installs the default monochrome icon palette loader when not yet registered.
-         */
+        // Installs the default monochrome icon palette loader when not yet registered.
         fun ensureColorsLoader() {
             if (ThemedIconDrawable.COLORS_LOADER != null) return
             ThemedIconDrawable.COLORS_LOADER = {

@@ -32,9 +32,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
-/**
- * Extension function for all objects which will return a PhysicsAnimator instance for that object.
- */
+// Extension function for all objects which will return a PhysicsAnimator instance for that object.
 val <T : View> T.physicsAnimator: PhysicsAnimator<T> get() {
     return getInstance(this)
 }
@@ -52,14 +50,11 @@ private const val FLING_FRICTION_SCALAR_MULTIPLIER = 4.2f
 
 typealias EndAction = () -> Unit
 
-/** A map of Property -> AnimationUpdate, which is provided to update listeners on each frame. */
+// A map of Property -> AnimationUpdate, which is provided to update listeners on each frame.
 typealias UpdateMap<T> =
     ArrayMap<FloatPropertyCompat<in T>, PhysicsAnimator.AnimationUpdate>
 
-/**
- * Map of the animators associated with a given object. This ensures that only one animator
- * per object exists.
- */
+// Map of the animators associated with a given object. This ensures that only one animator per object exists.
 internal val animators = WeakHashMap<Any, PhysicsAnimator<*>>()
 
 /**
@@ -81,7 +76,7 @@ private val globalDefaultFling = PhysicsAnimator.FlingConfig(
     max = Float.MAX_VALUE,
 )
 
-/** Whether to log helpful debug information about animations. */
+// Whether to log helpful debug information about animations.
 private var verboseLogging = false
 
 /**
@@ -95,13 +90,13 @@ private var verboseLogging = false
  * @param T The type of the object being animated.
  */
 class PhysicsAnimator<T> private constructor(target: T) {
-    /** Weak reference to the animation target. */
+    // Weak reference to the animation target.
     val weakTarget = WeakReference(target)
 
-    /** Data class for representing animation frame updates. */
+    // Data class for representing animation frame updates.
     data class AnimationUpdate(val value: Float, val velocity: Float)
 
-    /** [DynamicAnimation] instances for the given properties. */
+    // [DynamicAnimation] instances for the given properties.
     private val springAnimations = ArrayMap<FloatPropertyCompat<in T>, SpringAnimation>()
     private val flingAnimations = ArrayMap<FloatPropertyCompat<in T>, FlingAnimation>()
 
@@ -113,20 +108,17 @@ class PhysicsAnimator<T> private constructor(target: T) {
     private val springConfigs = ArrayMap<FloatPropertyCompat<in T>, SpringConfig>()
     private val flingConfigs = ArrayMap<FloatPropertyCompat<in T>, FlingConfig>()
 
-    /**
-     * Animation listeners for the animation. These will be notified when each property animation
-     * updates or ends.
-     */
+    // Animation listeners for the animation. These will be notified when each property animation updates or ends.
     private val updateListeners = ArrayList<UpdateListener<T>>()
     private val endListeners = ArrayList<EndListener<T>>()
 
-    /** End actions to run when all animations have completed.  */
+    // End actions to run when all animations have completed.
     private val endActions = ArrayList<EndAction>()
 
-    /** SpringConfig to use by default for properties whose springs were not provided. */
+    // SpringConfig to use by default for properties whose springs were not provided.
     private var defaultSpring: SpringConfig = globalDefaultSpring
 
-    /** FlingConfig to use by default for properties whose fling configs were not provided. */
+    // FlingConfig to use by default for properties whose fling configs were not provided.
     private var defaultFling: FlingConfig = globalDefaultFling
 
     /**
@@ -447,10 +439,7 @@ class PhysicsAnimator<T> private constructor(target: T) {
         return this
     }
 
-    /**
-     * Helper overload so that callers from Java can use Runnables or method references as end
-     * actions without having to explicitly return Unit.
-     */
+    // Helper overload so that callers from Java can use Runnables or method references as end actions without having to explicitly return Unit.
     fun withEndActions(vararg endActions: Runnable?): PhysicsAnimator<T> {
         this.endActions.addAll(endActions.filterNotNull().map { it::run })
         return this
@@ -464,15 +453,12 @@ class PhysicsAnimator<T> private constructor(target: T) {
         this.defaultFling = defaultFling
     }
 
-    /** Starts the animations! */
+    // Starts the animations!
     fun start() {
         startAction()
     }
 
-    /**
-     * Starts the animations for real! This is typically called immediately by [start] unless this
-     * animator is under test.
-     */
+    // Starts the animations for real! This is typically called immediately by [start] unless this animator is under test.
     internal fun startInternal() {
         val target = weakTarget.get()
         if (target == null) {
@@ -614,7 +600,7 @@ class PhysicsAnimator<T> private constructor(target: T) {
         clearAnimator()
     }
 
-    /** Clear the animator's builder variables. */
+    // Clear the animator's builder variables.
     private fun clearAnimator() {
         springConfigs.clear()
         flingConfigs.clear()
@@ -624,7 +610,7 @@ class PhysicsAnimator<T> private constructor(target: T) {
         endActions.clear()
     }
 
-    /** Retrieves a spring animation for the given property, building one if needed. */
+    // Retrieves a spring animation for the given property, building one if needed.
     private fun getSpringAnimation(
         property: FloatPropertyCompat<in T>,
         target: T,
@@ -635,7 +621,7 @@ class PhysicsAnimator<T> private constructor(target: T) {
         }
     }
 
-    /** Retrieves a fling animation for the given property, building one if needed. */
+    // Retrieves a fling animation for the given property, building one if needed.
     private fun getFlingAnimation(property: FloatPropertyCompat<in T>, target: T): FlingAnimation {
         return flingAnimations.getOrPut(property) {
             configureDynamicAnimation(FlingAnimation(target, property), property)
@@ -643,10 +629,7 @@ class PhysicsAnimator<T> private constructor(target: T) {
         }
     }
 
-    /**
-     * Adds update and end listeners to the DynamicAnimation which will dispatch to the internal
-     * listeners.
-     */
+    // Adds update and end listeners to the DynamicAnimation which will dispatch to the internal listeners.
     private fun configureDynamicAnimation(
         anim: DynamicAnimation<*>,
         property: FloatPropertyCompat<in T>,
@@ -690,17 +673,14 @@ class PhysicsAnimator<T> private constructor(target: T) {
         private var endActions: List<EndAction>,
     ) {
 
-        /** The number of properties whose animations haven't ended. */
+        // The number of properties whose animations haven't ended.
         private var numPropertiesAnimating = properties.size
 
-        /**
-         * Update values that haven't yet been dispatched because not all property animations have
-         * updated yet.
-         */
+        // Update values that haven't yet been dispatched because not all property animations have updated yet.
         private val undispatchedUpdates =
             ArrayMap<FloatPropertyCompat<in T>, AnimationUpdate>()
 
-        /** Called when a DynamicAnimation updates.  */
+        // Called when a DynamicAnimation updates.
         internal fun onInternalAnimationUpdate(
             property: FloatPropertyCompat<in T>,
             value: Float,
@@ -778,10 +758,7 @@ class PhysicsAnimator<T> private constructor(target: T) {
             return allEnded
         }
 
-        /**
-         * Dispatch undispatched values if we've received an update from each of the animating
-         * properties.
-         */
+        // Dispatch undispatched values if we've received an update from each of the animating properties.
         private fun maybeDispatchUpdates() {
             if (undispatchedUpdates.size >= numPropertiesAnimating &&
                 undispatchedUpdates.size > 0
@@ -795,31 +772,28 @@ class PhysicsAnimator<T> private constructor(target: T) {
         }
     }
 
-    /** Return true if any animations are running on the object.  */
+    // Return true if any animations are running on the object.
     fun isRunning(): Boolean {
         return arePropertiesAnimating(springAnimations.keys.union(flingAnimations.keys))
     }
 
-    /** Returns whether the given property is animating.  */
+    // Returns whether the given property is animating.
     fun isPropertyAnimating(property: FloatPropertyCompat<in T>): Boolean {
         return springAnimations[property]?.isRunning ?: false ||
             flingAnimations[property]?.isRunning ?: false
     }
 
-    /** Returns whether any of the given properties are animating.  */
+    // Returns whether any of the given properties are animating.
     fun arePropertiesAnimating(properties: Set<FloatPropertyCompat<in T>>): Boolean {
         return properties.any { isPropertyAnimating(it) }
     }
 
-    /** Return the set of properties that will begin animating upon calling [start]. */
+    // Return the set of properties that will begin animating upon calling [start].
     internal fun getAnimatedProperties(): Set<FloatPropertyCompat<in T>> {
         return springConfigs.keys.union(flingConfigs.keys)
     }
 
-    /**
-     * Cancels the given properties. This is typically called immediately by [cancel], unless this
-     * animator is under test.
-     */
+    // Cancels the given properties. This is typically called immediately by [cancel], unless this animator is under test.
     internal fun cancelInternal(properties: Set<FloatPropertyCompat<in T>>) {
         for (property in properties) {
             flingAnimations[property]?.cancel()
@@ -827,7 +801,7 @@ class PhysicsAnimator<T> private constructor(target: T) {
         }
     }
 
-    /** Cancels all in progress animations on all properties. */
+    // Cancels all in progress animations on all properties.
     fun cancel() {
         if (flingAnimations.size > 0) {
             cancelAction(flingAnimations.keys)
@@ -837,7 +811,7 @@ class PhysicsAnimator<T> private constructor(target: T) {
         }
     }
 
-    /** Cancels in progress animations on the provided properties only. */
+    // Cancels in progress animations on the provided properties only.
     fun cancel(vararg properties: FloatPropertyCompat<in T>) {
         cancelAction(properties.toSet())
     }
@@ -860,7 +834,7 @@ class PhysicsAnimator<T> private constructor(target: T) {
         constructor(stiffness: Float, dampingRatio: Float) :
             this(stiffness = stiffness, dampingRatio = dampingRatio, startVelocity = 0f)
 
-        /** Apply these configuration settings to the given SpringAnimation. */
+        // Apply these configuration settings to the given SpringAnimation.
         internal fun applyToAnimation(anim: SpringAnimation) {
             val springForce = anim.spring ?: SpringForce()
             anim.spring = springForce.apply {
@@ -893,7 +867,7 @@ class PhysicsAnimator<T> private constructor(target: T) {
         constructor(friction: Float, min: Float, max: Float) :
             this(friction, min, max, startVelocity = 0f)
 
-        /** Apply these configuration settings to the given FlingAnimation. */
+        // Apply these configuration settings to the given FlingAnimation.
         internal fun applyToAnimation(anim: FlingAnimation) {
             anim.apply {
                 friction = this@FlingConfig.friction
@@ -1020,10 +994,7 @@ class PhysicsAnimator<T> private constructor(target: T) {
             return animators[target] as PhysicsAnimator<T>
         }
 
-        /**
-         * Set whether all physics animators should log a lot of information about animations.
-         * Useful for debugging!
-         */
+        // Set whether all physics animators should log a lot of information about animations. Useful for debugging!
         @JvmStatic
         fun setVerboseLogging(debug: Boolean) {
             verboseLogging = debug

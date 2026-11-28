@@ -211,9 +211,7 @@ fun M3EGroupIconBadge(
     }
 }
 
-/**
- * Material 3 Expressive Switch modeled after Spectra's PetalSwitch.
- */
+// Material 3 Expressive Switch modeled after Spectra's PetalSwitch.
 @Composable
 fun M3ESwitch(
     checked: Boolean,

@@ -65,14 +65,10 @@ sealed class IconShape {
      */
     open val iconScale = 1f
 
-    /**
-     * Normalized corner-radius hint ([0, 1]) used for window transition animations.
-     *
-     * `1f` corresponds to a fully rounded transition radius for the shape's bounds.
-     */
+    // Normalized corner-radius hint ([0, 1]) used for window transition animations. `1f` corresponds to a fully rounded transition radius for the shape's bounds.
     open val windowTransitionRadius = 1f
 
-    /** Marker interface for built-in, non-user-defined shapes. */
+    // Marker interface for built-in, non-user-defined shapes.
     interface DefaultShapes
 
     /**
@@ -286,16 +282,12 @@ sealed class IconShape {
         override fun getHashString(): String = toString()
 
         companion object {
-            /** Parses [value], returning null for invalid or unsupported serialized input. */
+            // Parses [value], returning null for invalid or unsupported serialized input.
             fun fromStringOrNull(value: String): CustomCornerBased? {
                 return runCatching { fromString(value) }.getOrNull()
             }
 
-            /**
-             * Parses `v1|<corner>|<corner>|<corner>|<corner>` custom shape strings.
-             *
-             * Throws when the format/version is invalid.
-             */
+            // Parses `v1|<corner>|<corner>|<corner>|<corner>` custom shape strings. Throws when the format/version is invalid.
             fun fromString(value: String): CustomCornerBased {
                 val parts = value.split("|")
                 check(parts[0] == "v1") { "unknown config format" }
@@ -504,11 +496,7 @@ sealed class IconShape {
             return fromStringWithoutContext(value = value)
         }
 
-        /**
-         * Parses non-system shape tokens.
-         *
-         * Returns `null` for empty/unknown values or malformed custom `v1|...` payloads.
-         */
+        // Parses non-system shape tokens. Returns `null` for empty/unknown values or malformed custom `v1|...` payloads.
         private fun fromStringWithoutContext(value: String): IconShape? = when (value) {
             "circle" -> Circle
             "square" -> Square
@@ -570,11 +558,7 @@ sealed class IconShape {
 
             val fullArc = Corner(IconCornerShape.arc, 1f)
 
-            /**
-             * Parses `<shape>,<scaleX>[,<scaleY>]` where omitted `scaleY` reuses `scaleX`.
-             *
-             * Both scales must be in [0, 1]. Invalid input throws.
-             */
+            // Parses `<shape>,<scaleX>[,<scaleY>]` where omitted `scaleY` reuses `scaleX`. Both scales must be in [0, 1]. Invalid input throws.
             fun fromString(value: String): Corner {
                 val parts = value.split(",")
                 val scaleX = parts[1].toFloat()

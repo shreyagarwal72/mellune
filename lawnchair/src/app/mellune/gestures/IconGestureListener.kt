@@ -34,8 +34,7 @@ class IconGestureListener(
     private var configuredGestures = emptySet<GestureType>()
     private var mMSDLPlayerWrapper = MSDLPlayerWrapper.INSTANCE.get(context)
 
-    /** Represents the axis on which the current scroll gesture is locked.
-     */
+    // Represents the axis on which the current scroll gesture is locked.
     private enum class ScrollLock { NONE, HORIZONTAL, VERTICAL }
 
     override fun onSwipeRight(velocity: Float) = handleGesture(GestureType.SWIPE_RIGHT, velocity)
@@ -81,18 +80,18 @@ class IconGestureListener(
         }
     }
 
-    /** Check if there's any gesture configured for this entry */
+    // Check if there's any gesture configured for this entry
     fun hasAnyGestureConfigured(): Boolean {
         return getConfiguredGestures().isNotEmpty()
     }
 
-    /** Check if there's a horizontal gesture configured for this entry. (Swipe left/right) */
+    // Check if there's a horizontal gesture configured for this entry. (Swipe left/right)
     fun hasHorizontalGestureConfigured(): Boolean {
         return hasGestureConfigured(GestureType.SWIPE_LEFT) ||
             hasGestureConfigured(GestureType.SWIPE_RIGHT)
     }
 
-    /** Check if there's a vertical gesture configured for this entry. (Swipe up/down) */
+    // Check if there's a vertical gesture configured for this entry. (Swipe up/down)
     fun hasVerticalGestureConfigured(): Boolean {
         return hasGestureConfigured(GestureType.SWIPE_UP) ||
             hasGestureConfigured(GestureType.SWIPE_DOWN)
@@ -136,8 +135,7 @@ class IconGestureListener(
         return true
     }
 
-    /** Animates a spring-back effect on the icon following a swipe gesture.
-     */
+    // Animates a spring-back effect on the icon following a swipe gesture.
     private fun animateIconSwipe(gestureType: GestureType, velocity: Float) {
         // We spring back to 0, but use the swipe velocity to "overshoot" naturally,
         // then dampen the velocity slightly so the icon doesn't fly off screen

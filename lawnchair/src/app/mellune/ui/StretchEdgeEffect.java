@@ -48,20 +48,13 @@ import java.lang.annotation.RetentionPolicy;
  * {@link #draw(Canvas)} method.</p>
  */
 public class StretchEdgeEffect extends EdgeEffectCompat {
-    /**
-     * Completely disable edge effect
-     */
+    // Completely disable edge effect
     private static final int TYPE_NONE = -1;
 
-    /**
-     * Use a stretch for the edge effect.
-     */
+    // Use a stretch for the edge effect.
     private static final int TYPE_STRETCH = 1;
 
-    /**
-     * The velocity threshold before the spring animation is considered settled.
-     * The idea here is that velocity should be less than 0.1 pixel per second.
-     */
+    // The velocity threshold before the spring animation is considered settled. The idea here is that velocity should be less than 0.1 pixel per second.
     private static final double VELOCITY_THRESHOLD = 0.01;
 
     /**
@@ -72,10 +65,7 @@ public class StretchEdgeEffect extends EdgeEffectCompat {
      */
     private static final float LINEAR_VELOCITY_TAKE_OVER = 200f;
 
-    /**
-     * The value threshold before the spring animation is considered close enough to
-     * the destination to be settled. This should be around 0.01 pixel.
-     */
+    // The value threshold before the spring animation is considered close enough to the destination to be settled. This should be around 0.01 pixel.
     private static final double VALUE_THRESHOLD = 0.001;
 
     /**
@@ -86,20 +76,13 @@ public class StretchEdgeEffect extends EdgeEffectCompat {
      */
     private static final double LINEAR_DISTANCE_TAKE_OVER = 8.0;
 
-    /**
-     * The natural frequency of the stretch spring.
-     */
+    // The natural frequency of the stretch spring.
     private static final double NATURAL_FREQUENCY = 24.657;
 
-    /**
-     * The damping ratio of the stretch spring.
-     */
+    // The damping ratio of the stretch spring.
     private static final double DAMPING_RATIO = 0.98;
 
-    /**
-     * The variation of the velocity for the stretch effect when it meets the bound.
-     * if value is > 1, it will accentuate the absorption of the movement.
-     */
+    // The variation of the velocity for the stretch effect when it meets the bound. if value is > 1, it will accentuate the absorption of the movement.
     private static final float ON_ABSORB_VELOCITY_ADJUSTMENT = 13f;
 
     @IntDef({TYPE_NONE, TYPE_STRETCH})

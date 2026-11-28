@@ -62,9 +62,7 @@ fun TwoTargetSwitchPreference(
     )
 }
 
-/**
- * A Preference that provides a two-state toggleable option with two click targets.
- */
+// A Preference that provides a two-state toggleable option with two click targets.
 @Composable
 fun TwoTargetSwitchPreference(
     checked: Boolean,

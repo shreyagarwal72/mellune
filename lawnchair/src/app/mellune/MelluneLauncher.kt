@@ -799,9 +799,7 @@ class MelluneLauncher : QuickstepLauncher() {
         }
     }
 
-    /**
-     * Reloads app icons if there is an active icon pack & [PreferenceManager2.alwaysReloadIcons] is enabled.
-     */
+    // Reloads app icons if there is an active icon pack & [PreferenceManager2.alwaysReloadIcons] is enabled.
     private fun reloadIconsIfNeeded() {
         if (
             preferenceManager2.alwaysReloadIcons.firstCached()

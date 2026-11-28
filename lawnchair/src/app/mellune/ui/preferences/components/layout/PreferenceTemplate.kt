@@ -36,9 +36,7 @@ import app.mellune.ui.m3e.M3EText
 import app.mellune.ui.m3e.m3eGroupSurfaceColor
 import app.mellune.ui.m3e.m3ePressScale
 
-/***
- * A template used to create most preference-related components in the Preference UI.
- */
+// A template used to create most preference-related components in the Preference UI.
 @Composable
 fun PreferenceTemplate(
     title: @Composable () -> Unit,

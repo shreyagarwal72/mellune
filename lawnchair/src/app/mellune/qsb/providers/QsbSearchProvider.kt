@@ -75,10 +75,7 @@ sealed class QsbSearchProvider(
         .addFlags(INTENT_FLAGS)
         .setPackage(packageName)
 
-    /**
-     * Checks if the search provider is downloaded.
-     * Should only be used for [QsbSearchProviderType]s that are downloadable.
-     */
+    // Checks if the search provider is downloaded. Should only be used for [QsbSearchProviderType]s that are downloadable.
     fun isDownloaded(context: Context) = context.packageManager.isPackageInstalled(packageName)
 
     /**
@@ -148,14 +145,10 @@ sealed class QsbSearchProvider(
             Vivaldi,
         )
 
-        /**
-         * Resolve the search provider using its ID, or use Google as a fallback.
-         */
+        // Resolve the search provider using its ID, or use Google as a fallback.
         fun fromId(id: String): QsbSearchProvider = values().firstOrNull { it.id == id } ?: AppSearch
 
-        /**
-         * Resolve the default search provider.
-         */
+        // Resolve the default search provider.
         fun resolveDefault(context: Context): QsbSearchProvider {
             val defaultProviderId =
                 context.getString(R.string.config_default_qsb_search_provider_id)

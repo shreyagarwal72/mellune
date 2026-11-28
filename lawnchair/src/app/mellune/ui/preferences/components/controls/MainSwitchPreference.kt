@@ -33,9 +33,7 @@ import app.mellune.ui.util.preview.PreviewMellune
 import com.android.launcher3.util.MSDLPlayerWrapper
 import com.google.android.msdl.data.model.MSDLToken
 
-/**
- * A toggle to enable a list of preferences.
- */
+// A toggle to enable a list of preferences.
 @Composable
 fun MainSwitchPreference(
     adapter: PreferenceAdapter<Boolean>,

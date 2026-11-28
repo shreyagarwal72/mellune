@@ -392,9 +392,7 @@ class MelluneFloatingSurfaceView @JvmOverloads constructor(
     }
 
     companion object {
-        /**
-         * Shows the surfaceView for the provided contract
-         */
+        // Shows the surfaceView for the provided contract
         fun show(launcher: MelluneLauncher, contract: GestureNavContract?) {
             val view: MelluneFloatingSurfaceView =
                 launcher.viewCache.getView(

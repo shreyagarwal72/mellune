@@ -14,9 +14,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
 
-/**
- * A WebSearchProvider that uses user-defined URLs for searching and suggestions.
- */
+// A WebSearchProvider that uses user-defined URLs for searching and suggestions.
 object CustomWebSearchProvider : WebSearchProvider {
     private const val TAG = "CustomWebSearchProvider"
 

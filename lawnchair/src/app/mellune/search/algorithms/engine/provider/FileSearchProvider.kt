@@ -101,9 +101,7 @@ object FileSearchProvider : SearchProvider {
     private val VIDEO_MIME_TYPES = videoFileTypes.values.toTypedArray()
     private val AUDIO_MIME_TYPES = audioFileTypes.values.toTypedArray()
 
-    /**
-     * Searches for photos and videos based on visual media access.
-     */
+    // Searches for photos and videos based on visual media access.
     private fun searchVisualMedia(
         context: Context,
         query: String,
@@ -136,9 +134,7 @@ object FileSearchProvider : SearchProvider {
         emit(uniqueResults)
     }
 
-    /**
-     * Searches for audio files based on audio access.
-     */
+    // Searches for audio files based on audio access.
     private fun searchAudio(
         context: Context,
         query: String,
@@ -233,9 +229,7 @@ object FileSearchProvider : SearchProvider {
         }
     }
 
-    /**
-     * Queries MediaStore.Files.getContentUri("external") which can return any indexed file or folder.
-     */
+    // Queries MediaStore.Files.getContentUri("external") which can return any indexed file or folder.
     private suspend fun queryGeneralFilesInMediaStore(
         context: Context,
         keyword: String,
@@ -274,7 +268,7 @@ object FileSearchProvider : SearchProvider {
         ) { cursor ->
             // Determine if it's a file or folder.
             // A simple check could be if MIME_TYPE is null for folders, or check file system.
-            // However, it's more robust to check the file system attributes if possible,
+            // However, it's more solid to check the file system attributes if possible,
             // or rely on MediaStore.Files.FileColumns.MEDIA_TYPE (equals MEDIA_TYPE_NONE for folders)
             // For now, let's use a filesystem check on the path.
             val filePath = cursor.getString(cursor.getColumnIndexOrThrow(commonProjection[0])).toPath()
@@ -286,9 +280,7 @@ object FileSearchProvider : SearchProvider {
         }
     }
 
-    /**
-     * Core ContentResolver query logic.
-     */
+    // Core ContentResolver query logic.
     private suspend inline fun <T : IFileInfo> contentResolverQuery(
         context: Context,
         uri: Uri,

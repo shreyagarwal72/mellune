@@ -24,9 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalContext
 
-/**
- * Shared spring specs and transition presets for Mellune's Material 3 Expressive UI.
- */
+// Shared spring specs and transition presets for Mellune's Material 3 Expressive UI.
 object M3ESpring {
     val EmphasizedEasing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1.0f)
 

@@ -23,10 +23,7 @@ public final class MelluneMotionHelper {
 
     private MelluneMotionHelper() {}
 
-    /**
-     * Triggers a subtle 3D scale-and-sink animation on the clicked icon view to provide tactile depth
-     * as the application window opens.
-     */
+    // Triggers a subtle 3D scale-and-sink animation on the clicked icon view to provide tactile depth as the application window opens.
     public static void playLaunchParallax(View view) {
         if (view == null) return;
 
@@ -40,9 +37,7 @@ public final class MelluneMotionHelper {
         anim.start();
     }
 
-    /**
-     * Plays a fluid spring rebound on the last launched view when returning to the desktop.
-     */
+    // Plays a fluid spring rebound on the last launched view when returning to the desktop.
     public static void playReturnRebound(View view) {
         if (view == null) return;
 
@@ -62,9 +57,7 @@ public final class MelluneMotionHelper {
         anim.start();
     }
 
-    /**
-     * Plays a subtle incoming desktop parallax scale effect when the launcher is resumed from home gesture.
-     */
+    // Plays a subtle incoming desktop parallax scale effect when the launcher is resumed from home gesture.
     public static void playWorkspaceReturnMotion(View workspace) {
         if (workspace == null) return;
 
@@ -80,7 +73,7 @@ public final class MelluneMotionHelper {
     }
 
     /**
-     * Plays a seamless system-like unlocking bloom animation when the device keyguard is dismissed.
+     * Plays a smooth system-like unlocking bloom animation when the device keyguard is dismissed.
      * Animates the workspace & hotseat rising and expanding smoothly into view.
      */
     public static void playUnlockBloom(View workspace, View hotseat) {

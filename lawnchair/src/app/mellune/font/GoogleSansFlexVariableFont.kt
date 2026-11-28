@@ -26,10 +26,7 @@ object GoogleSansFlexVariableFont {
 
     fun isVariableFamily(name: String?): Boolean = name != null && name.startsWith(PREFIX)
 
-    /**
-     * Returns the GSF variation axes for AOSP `variable-*` family [name], or null
-     * when [name] is not a recognised role.
-     */
+    // Returns the GSF variation axes for AOSP `variable-*` family [name], or null when [name] is not a recognised role.
     fun axesFor(name: String?): Map<String, Float>? {
         if (!isVariableFamily(name)) return null
         var role = name!!.removePrefix(PREFIX)

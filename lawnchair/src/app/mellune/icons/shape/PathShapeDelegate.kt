@@ -76,7 +76,7 @@ data class PathShapeDelegate(val iconShape: IconShape) : ShapeDelegate {
         basePath.transform(matrix, path)
     }
 
-    /** LC-Note: See [ShapeDelegate.createRevealAnimator] */
+    // LC-Note: See [ShapeDelegate.createRevealAnimator]
     override fun <T> createRevealAnimator(
         target: T,
         startRect: Rect,

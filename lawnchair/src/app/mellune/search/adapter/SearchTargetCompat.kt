@@ -72,49 +72,27 @@ data class SearchTargetCompat(
      */
     @get:SearchTarget.SearchLayoutType
     val layoutType: String,
-    /**
-     * Retrieves the id of the target.
-     */
+    // Retrieves the id of the target.
     val id: String,
-    /**
-     * Retrieves the parent id of the target.
-     */
+    // Retrieves the parent id of the target.
     val parentId: String?,
-    /**
-     * Retrieves the score of the target.
-     */
+    // Retrieves the score of the target.
     val score: Float,
-    /**
-     * Indicates whether this object should be hidden and shown only on demand.
-     */
+    // Indicates whether this object should be hidden and shown only on demand.
     val isHidden: Boolean,
-    /**
-     * Retrieves the package name of the target.
-     */
+    // Retrieves the package name of the target.
     val packageName: String,
-    /**
-     * Retrieves the user handle of the target.
-     */
+    // Retrieves the user handle of the target.
     val userHandle: UserHandle,
-    /**
-     * Returns a search action.
-     */
+    // Returns a search action.
     val searchAction: SearchActionCompat?,
-    /**
-     * Retrieves the shortcut info of the target.
-     */
+    // Retrieves the shortcut info of the target.
     val shortcutInfo: ShortcutInfo?,
-    /**
-     * Returns a slice uri.
-     */
+    // Returns a slice uri.
     val sliceUri: Uri?,
-    /**
-     * Return a widget provider info.
-     */
+    // Return a widget provider info.
     val appWidgetProviderInfo: AppWidgetProviderInfo?,
-    /**
-     * Return extra bundle.
-     */
+    // Return extra bundle.
     val extras: Bundle,
 ) : Parcelable {
 
@@ -167,73 +145,53 @@ data class SearchTargetCompat(
         private var appWidgetProviderInfo: AppWidgetProviderInfo? = null
         private lateinit var extras: Bundle
 
-        /**
-         * Sets the parent id.
-         */
+        // Sets the parent id.
         fun setParentId(parentId: String) = apply {
             this.parentId = parentId
         }
 
-        /**
-         * Sets the package name.
-         */
+        // Sets the package name.
         fun setPackageName(packageName: String) = apply {
             this.packageName = packageName
         }
 
-        /**
-         * Sets the user handle.
-         */
+        // Sets the user handle.
         fun setUserHandle(userHandle: UserHandle) = apply {
             this.userHandle = userHandle
         }
 
-        /**
-         * Sets the shortcut info.
-         */
+        // Sets the shortcut info.
         fun setShortcutInfo(shortcutInfo: ShortcutInfo) = apply {
             this.shortcutInfo = shortcutInfo
             packageName = shortcutInfo.getPackage()
         }
 
-        /**
-         * Sets the app widget provider info.
-         */
+        // Sets the app widget provider info.
         fun setAppWidgetProviderInfo(appWidgetProviderInfo: AppWidgetProviderInfo) = apply {
             this.appWidgetProviderInfo = appWidgetProviderInfo
         }
 
-        /**
-         * Sets the slice URI.
-         */
+        // Sets the slice URI.
         fun setSliceUri(sliceUri: Uri) = apply {
             this.sliceUri = sliceUri
         }
 
-        /**
-         * Set the [SearchActionCompat] object to this target.
-         */
+        // Set the [SearchActionCompat] object to this target.
         fun setSearchAction(searchAction: SearchActionCompat?) = apply {
             this.searchAction = searchAction
         }
 
-        /**
-         * Set any extra information that needs to be shared between service and the client.
-         */
+        // Set any extra information that needs to be shared between service and the client.
         fun setExtras(extras: Bundle) = apply {
             this.extras = extras
         }
 
-        /**
-         * Sets the score of the object.
-         */
+        // Sets the score of the object.
         fun setScore(@FloatRange(from = 0.0, to = 1.0) score: Float) = apply {
             this.score = score
         }
 
-        /**
-         * Sets whether the result should be hidden (e.g. not visible) by default inside client.
-         */
+        // Sets whether the result should be hidden (e.g. not visible) by default inside client.
         fun setHidden(hidden: Boolean) = apply {
             this.hidden = hidden
         }

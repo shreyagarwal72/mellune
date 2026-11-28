@@ -15,9 +15,7 @@ data class MelluneSegmentItem<T>(
     val enabled: Boolean = true,
 )
 
-/**
- * Connected Material 3 Expressive segmented button group modeled after Spectra's ExpressiveButtonGroup.
- */
+// Connected Material 3 Expressive segmented button group modeled after Spectra's ExpressiveButtonGroup.
 @Composable
 fun <T> MelluneSegmentedButtonGroup(
     items: List<MelluneSegmentItem<T>>,

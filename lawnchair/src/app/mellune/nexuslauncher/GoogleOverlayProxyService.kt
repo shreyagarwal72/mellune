@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit
 /**
  * Built-in Google Overlay proxy service inspired by Nova Google Companion.
  * Bridges `com.android.launcher3.WINDOW_OVERLAY` requests to the Google App
- * so Mellune's -1 Discover feed works seamlessly as a built-in preference option.
+ * so Mellune's -1 Discover feed works smoothly as a built-in preference option.
  */
 class GoogleOverlayProxyService : Service() {
 

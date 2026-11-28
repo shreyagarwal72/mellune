@@ -15,11 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/**
- * Creates a vertical grid of items via LazyList
- *
- * TODO: use [LazyVerticalGrid]
- */
+// Creates a vertical grid of items via LazyList TODO: use [LazyVerticalGrid]
 fun LazyListScope.verticalGridItems(
     modifier: Modifier = Modifier,
     count: Int,

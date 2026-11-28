@@ -84,7 +84,7 @@ class DeviceProfileOverrides @Inject constructor(
         )
     }
 
-    /** Override for any other value that's not a DBGridInfo, extends this value when needed */
+    // Override for any other value that's not a DBGridInfo, extends this value when needed
     data class PreviewOverrides(
         val foldableDatabaseHotseatIcons: Int? = null,
     )

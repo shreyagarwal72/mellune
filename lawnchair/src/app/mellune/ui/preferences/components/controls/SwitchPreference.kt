@@ -57,9 +57,7 @@ fun SwitchPreference(
     )
 }
 
-/**
- * A Preference that provides a two-state toggleable option.
- */
+// A Preference that provides a two-state toggleable option.
 @Composable
 fun SwitchPreference(
     checked: Boolean,

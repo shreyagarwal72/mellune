@@ -13,13 +13,10 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 private const val TAG = "ModelLoadedExtensions"
 
-/**
- * Maximum number of times [runWhenModelLoaded] retries enqueuing before giving up
- * (~2s total with [MODEL_LOAD_RETRY_DELAY_MS]).
- */
+// Maximum number of times [runWhenModelLoaded] retries enqueuing before giving up (~2s total with [MODEL_LOAD_RETRY_DELAY_MS]).
 private const val MODEL_LOAD_MAX_RETRIES = 20
 
-/** Delay between enqueue attempts in [runWhenModelLoaded]. */
+// Delay between enqueue attempts in [runWhenModelLoaded].
 private const val MODEL_LOAD_RETRY_DELAY_MS = 100L
 
 /**

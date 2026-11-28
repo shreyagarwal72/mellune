@@ -55,9 +55,7 @@ val bottomSheetHandler: BottomSheetHandler
     @ReadOnlyComposable
     get() = LocalBottomSheetHandler.current
 
-/**
- * Provides the handler for managing the bottom sheets in preferences.
- */
+// Provides the handler for managing the bottom sheets in preferences.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProvideBottomSheetHandler(

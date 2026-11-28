@@ -488,10 +488,7 @@ class NovaBackupConverter(
         return map
     }
 
-    /**
-     * Get smart folder container ID from a Nova folder intent URI.
-     * `#Intent;component=com.teslacoilsw.launcher/FOLDER%3A-208;end` -> -208
-     */
+    // Get smart folder container ID from a Nova folder intent URI. `#Intent;component=com.teslacoilsw.launcher/FOLDER%3A-208;end` -> -208
     private fun extractSmartFolderContainerId(intentUri: String): Int? {
         val marker = "FOLDER%3A"
         val idx = intentUri.indexOf(marker)

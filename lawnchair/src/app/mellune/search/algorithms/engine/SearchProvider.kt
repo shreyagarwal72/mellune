@@ -3,15 +3,10 @@ package app.mellune.search.algorithms.engine
 import android.content.Context
 import kotlinx.coroutines.flow.Flow
 
-/**
- * The contract for a single, self-contained source of search results.
- * Providers are stateless. All required context is passed into the search method.
- */
+// The contract for a single, self-contained source of search results. Providers are stateless. All required context is passed into the search method.
 interface SearchProvider {
 
-    /**
-     * A unique identifier for the provider.
-     */
+    // A unique identifier for the provider.
     val id: String
 
     /**

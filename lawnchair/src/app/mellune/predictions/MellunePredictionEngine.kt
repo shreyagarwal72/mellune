@@ -76,10 +76,7 @@ class MellunePredictionEngine(
         }
     }
 
-    /**
-     * Compiles a ranked list of store keys into widget [AppTarget] entries by matching packages to
-     * available widget providers.
-     */
+    // Compiles a ranked list of store keys into widget [AppTarget] entries by matching packages to available widget providers.
     @RequiresApi(Build.VERSION_CODES.Q)
     fun compileWidgetTargets(
         ranked: List<String>,
@@ -116,10 +113,7 @@ class MellunePredictionEngine(
         return targets
     }
 
-    /**
-     * Returns a fallback ranking by merging weighted usage stats (if enabled and permitted) with a
-     * randomised activity list.
-     */
+    // Returns a fallback ranking by merging weighted usage stats (if enabled and permitted) with a randomised activity list.
     fun getFallbackRanked(): List<String> {
         val usageStatsRanked =
             if (shouldUseWeightedUsageStats()) getUsageStatsRanked() else emptyList()
@@ -127,9 +121,7 @@ class MellunePredictionEngine(
         return mergeRanked(usageStatsRanked, randomRanked)
     }
 
-    /**
-     * Merges multiple ranked lists into one, preserving order and removing duplicates.
-     */
+    // Merges multiple ranked lists into one, preserving order and removing duplicates.
     fun mergeRanked(vararg rankedLists: List<String>): List<String> = buildList {
         val seen = LinkedHashSet<String>()
         rankedLists.forEach { ranked ->
@@ -142,14 +134,10 @@ class MellunePredictionEngine(
         }
     }
 
-    /**
-     * Creates a store key from a [ComponentName] and [UserHandle].
-     */
+    // Creates a store key from a [ComponentName] and [UserHandle].
     fun toStoreKey(componentName: ComponentName, user: UserHandle): String = PredictionAppKey.create(componentName, userToken(user))
 
-    /**
-     * Returns the set of store keys for items currently occupying the hotseat.
-     */
+    // Returns the set of store keys for items currently occupying the hotseat.
     fun getOccupiedHotseatItems(dataModel: BgDataModel): Set<String> {
         val itemsSnapshot = synchronized(dataModel) { dataModel.itemsIdMap.copy() }
         return itemsSnapshot

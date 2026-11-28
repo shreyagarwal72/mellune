@@ -25,9 +25,7 @@ import com.android.systemui.shared.system.SysUiStatsLog.LAUNCHER_UICHANGED__USER
 import com.android.systemui.shared.system.SysUiStatsLog.LAUNCHER_UICHANGED__USER_TYPE__TYPE_PRIVATE
 import com.android.systemui.shared.system.SysUiStatsLog.LAUNCHER_UICHANGED__USER_TYPE__TYPE_WORK
 
-/**
- * Turn [ItemInfo] into [ResolvedEvent] instances.
- */
+// Turn [ItemInfo] into [ResolvedEvent] instances.
 class PredictionEventResolver(private val userCache: UserCache) {
 
     /**
@@ -41,9 +39,7 @@ class PredictionEventResolver(private val userCache: UserCache) {
         val user: UserHandle,
     )
 
-    /**
-     * Resolves an [ItemInfo] atom into a [ResolvedEvent], or `null`.
-     */
+    // Resolves an [ItemInfo] atom into a [ResolvedEvent], or `null`.
     fun resolve(atomInfo: ItemInfo?): ResolvedEvent? {
         if (atomInfo == null) return null
         return ResolvedEvent(

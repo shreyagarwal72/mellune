@@ -52,9 +52,7 @@ object LauncherOptionsPopup {
         }
     }
 
-    /**
-     * Returns the list of supported actions
-     */
+    // Returns the list of supported actions
     fun getLauncherOptions(
         launcher: Launcher?,
         onLockToggle: (View) -> Boolean,

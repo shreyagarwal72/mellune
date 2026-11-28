@@ -10,11 +10,7 @@ import com.android.launcher3.util.DaggerSingletonObject
 import com.patrykmichalik.opto.core.PreferenceManager
 import javax.inject.Inject
 
-/**
- * [PreferenceManager] for prediction-related data.
- *
- * Exposes three [MellunePredictionStore] for hotseat, allapps usage, and dismissed apps.
- */
+// [PreferenceManager] for prediction-related data. Exposes three [MellunePredictionStore] for hotseat, allapps usage, and dismissed apps.
 @LauncherAppSingleton
 class MellunePredictionManager @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -36,7 +32,7 @@ class MellunePredictionManager @Inject constructor(
 
     override val preferencesDataStore = context.predictionDataStore
 
-    /** Ordered store tracking hotseat app launches. */
+    // Ordered store tracking hotseat app launches.
     val hotseatStore = MellunePredictionStore(
         preference = preference(
             key = stringPreferencesKey("hotseat_usage"),
@@ -47,7 +43,7 @@ class MellunePredictionManager @Inject constructor(
         isOrdered = true,
     )
 
-    /** Ordered store tracking allapps app launches. */
+    // Ordered store tracking allapps app launches.
     val allAppsStore = MellunePredictionStore(
         preference = preference(
             key = stringPreferencesKey("all_apps_usage"),
@@ -58,7 +54,7 @@ class MellunePredictionManager @Inject constructor(
         isOrdered = true,
     )
 
-    /** Unordered store of dismissed prediction app keys. */
+    // Unordered store of dismissed prediction app keys.
     val dismissedAppsStore = MellunePredictionStore(
         preference = preference(
             key = stringPreferencesKey("dismissed_apps"),

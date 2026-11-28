@@ -114,10 +114,7 @@ public class MainThreadInitializedObject<T> {
             }
         }
 
-        /**
-         * Find a cached object from mObjectMap if we have already created one. If not, generate
-         * an object using the provider.
-         */
+        // Find a cached object from mObjectMap if we have already created one. If not, generate an object using the provider.
         protected <T> T getObject(MainThreadInitializedObject<T> object) {
             synchronized (mDestroyLock) {
                 if (mDestroyed) {

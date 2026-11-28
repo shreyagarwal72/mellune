@@ -49,7 +49,7 @@ class OnboardingProvider(context: Context) :
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    /** No-op. */
+    // No-op.
     private val lawnOnboardingPendingIntent: PendingIntent = lawnSettingsPendingIntent
 
     override val internalTargets = callbackFlow {

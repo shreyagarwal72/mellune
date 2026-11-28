@@ -47,8 +47,6 @@ class FlowerpotReader(inputStream: InputStream) : BufferedReader(InputStreamRead
         return filter
     }
 
-    /**
-     * Read all rules contained in the file with None and Version rules already filtered out
-     */
+    // Read all rules contained in the file with None and Version rules already filtered out
     fun readRules(): List<Rules> = listWhileNotNull { readRule() }.filterNot { it is Rules.None || it is Rules.Version }
 }

@@ -41,9 +41,7 @@ import app.mellune.ui.preferences.components.layout.PreferenceTemplate
 import coil.compose.SubcomposeAsyncImage
 import com.android.launcher3.R
 
-/**
- * Displays a row with contributor information.
- */
+// Displays a row with contributor information.
 @Composable
 fun ContributorRow(
     member: TeamMember,

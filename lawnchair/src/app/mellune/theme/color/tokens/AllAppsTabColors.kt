@@ -8,7 +8,7 @@ import app.mellune.theme.UiColorMode
 import app.mellune.theme.color.ColorOption
 import dev.kdrag0n.monet.theme.ColorScheme
 
-/** Shared colors for Personal/Work tabs in the app drawer. */
+// Shared colors for Personal/Work tabs in the app drawer.
 object AllAppsTabColors {
 
     /**
@@ -39,9 +39,7 @@ object AllAppsTabColors {
         }
     }
 
-    /**
-     * Text color for the selected tab, chosen for contrast against [selectedBackground].
-     */
+    // Text color for the selected tab, chosen for contrast against [selectedBackground].
     fun selectedText(
         context: Context,
         scheme: ColorScheme,

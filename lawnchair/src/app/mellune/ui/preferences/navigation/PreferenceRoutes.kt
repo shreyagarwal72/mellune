@@ -19,9 +19,7 @@ private const val URI = "mellune://settings"
 @Serializable
 sealed interface PreferenceRoute
 
-/**
- * determines whether this is one of the root routes shown in the preference dashboard
- */
+// determines whether this is one of the root routes shown in the preference dashboard
 @Serializable
 sealed interface PreferenceRootRoute : PreferenceRoute
 

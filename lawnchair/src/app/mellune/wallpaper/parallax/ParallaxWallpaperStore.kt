@@ -12,7 +12,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
-/** Produces an 8-bit depth map for a wallpaper photo. 0 = far, 255 = near. */
+// Produces an 8-bit depth map for a wallpaper photo. 0 = far, 255 = near.
 fun interface ParallaxDepthGenerator {
     fun generate(source: Bitmap): Bitmap
 }
@@ -86,7 +86,7 @@ object ProceduralDepthGenerator : ParallaxDepthGenerator {
     }
 }
 
-/** Files and preferences for the Mellune parallax live wallpaper. */
+// Files and preferences for the Mellune parallax live wallpaper.
 object ParallaxWallpaperStore {
     private const val PREFS = "mellune_parallax_wallpaper"
     const val KEY_INTENSITY = "intensity"
@@ -112,7 +112,7 @@ object ParallaxWallpaperStore {
 
     fun hasSource(context: Context) = sourceFile(context).exists()
 
-    /** Decodes the stored photo, downsampled so its long edge is at most [MAX_SOURCE_EDGE]. */
+    // Decodes the stored photo, downsampled so its long edge is at most [MAX_SOURCE_EDGE].
     fun loadSource(context: Context): Bitmap? {
         val f = sourceFile(context)
         if (!f.exists()) return null
@@ -123,7 +123,7 @@ object ParallaxWallpaperStore {
         return BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = sample })
     }
 
-    /** Loads the cached depth map, generating (and caching) it from [source] if needed. */
+    // Loads the cached depth map, generating (and caching) it from [source] if needed.
     fun loadDepth(context: Context, source: Bitmap): Bitmap {
         val f = depthFile(context)
         if (f.exists() && f.lastModified() >= sourceFile(context).lastModified()) {
@@ -134,7 +134,7 @@ object ParallaxWallpaperStore {
         return depth
     }
 
-    /** Stores [bitmap] as the wallpaper photo and drops the cached depth map. */
+    // Stores [bitmap] as the wallpaper photo and drops the cached depth map.
     fun saveSource(context: Context, bitmap: Bitmap) {
         sourceFile(context).outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 92, it) }
         depthFile(context).delete()
@@ -152,12 +152,12 @@ object ParallaxWallpaperStore {
         notifyChanged(context)
     }
 
-    /** Wakes the wallpaper engine so it re-checks the photo/depth files. */
+    // Wakes the wallpaper engine so it re-checks the photo/depth files.
     fun notifyChanged(context: Context) {
         prefs(context).edit().putLong(KEY_REVISION, System.currentTimeMillis()).apply()
     }
 
-    /** Cheap hash so the engine can tell when the photo or depth changed. */
+    // Cheap hash so the engine can tell when the photo or depth changed.
     fun version(context: Context): Long =
         abs(sourceFile(context).lastModified() xor (depthFile(context).lastModified() shl 1))
 }

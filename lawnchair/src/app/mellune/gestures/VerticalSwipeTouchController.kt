@@ -190,9 +190,7 @@ class VerticalSwipeTouchController(
         return currentVelocity
     }
 
-    /**
-     * Returns a time-dependent dampening factor using delta time.
-     */
+    // Returns a time-dependent dampening factor using delta time.
     private fun computeDampeningFactor(deltaTime: Float): Float {
         return deltaTime / (SCROLL_VELOCITY_DAMPENING_RC + deltaTime)
     }

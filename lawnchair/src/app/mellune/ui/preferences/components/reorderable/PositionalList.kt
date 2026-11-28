@@ -83,48 +83,36 @@ class PositionalListState<T, K : Any>(
     internal val labelSelector: (T) -> String,
     private val haptic: ReorderHapticFeedback,
 ) {
-    /**
-     * The flat list of items, partitioned by [activeCount] into enabled and disabled sections.
-     */
+    // The flat list of items, partitioned by [activeCount] into enabled and disabled sections.
     var items by mutableStateOf(initialItems)
         internal set
 
-    /**
-     * The number of [items] at the start of the list that are currently enabled.
-     */
+    // The number of [items] at the start of the list that are currently enabled.
     var activeCount by mutableIntStateOf(initialActiveCount)
         internal set
 
-    /**
-     * Swaps the positions of the active and inactive sections.
-     */
+    // Swaps the positions of the active and inactive sections.
     fun swapCategories() {
         val newActive = items.drop(activeCount)
         val newInactive = items.take(activeCount)
         notifyChange(newActive + newInactive, newActive.size)
     }
 
-    /**
-     * Toggles between selecting all items and deselecting all items.
-     */
+    // Toggles between selecting all items and deselecting all items.
     fun toggleSelectAll() {
         val allSelected = activeCount == items.size
         val newCount = if (allSelected) 0 else items.size
         notifyChange(items, newCount)
     }
 
-    /**
-     * Re-sorts the active section alphabetically while maintaining the inactive section's order.
-     */
+    // Re-sorts the active section alphabetically while maintaining the inactive section's order.
     fun sortActiveItems() {
         val active = items.take(activeCount).sortedBy { labelSelector(it.data) }
         val inactive = items.drop(activeCount)
         notifyChange(active + inactive, activeCount)
     }
 
-    /**
-     * Resets the list by deselecting all items.
-     */
+    // Resets the list by deselecting all items.
     fun reset() {
         notifyChange(items, 0)
     }
@@ -278,9 +266,7 @@ class PositionalListState<T, K : Any>(
             return (enabledItems + disabledItems) to enabledItems.size
         }
 
-        /**
-         * Converts the UI state back to the enabled IDs list for saving.
-         */
+        // Converts the UI state back to the enabled IDs list for saving.
         fun <T, K : Any> getEnabledKeys(
             uiItems: List<PositionalListItem<T, K>>,
             enabledCount: Int,
@@ -288,9 +274,7 @@ class PositionalListState<T, K : Any>(
             return uiItems.take(enabledCount).map { it.id }
         }
 
-        /**
-         * Re-sorts the disabled section alphabetically while maintaining the active section's order.
-         */
+        // Re-sorts the disabled section alphabetically while maintaining the active section's order.
         fun <T, K : Any> sortInactiveItems(
             items: List<PositionalListItem<T, K>>,
             activeCount: Int,

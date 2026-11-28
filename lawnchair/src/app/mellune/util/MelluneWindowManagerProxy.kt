@@ -74,10 +74,7 @@ class MelluneWindowManagerProxy @Inject constructor() : WindowManagerProxy(Utili
         return result
     }
 
-    /**
-     * Returns the known states of the internal display of a foldable (e.g. both panels), as the
-     * keys that DisplayController.Info looks up for them.
-     */
+    // Returns the known states of the internal display of a foldable (e.g. both panels), as the keys that DisplayController.Info looks up for them.
     private fun getInternalDisplayStates(context: Context): List<CachedDisplayInfo> {
         if (!isFoldable(context) || getDisplay(context)?.displayId != DEFAULT_DISPLAY) return emptyList()
         // Built like DisplayController.Info#normalizedDisplayInfo, so that it is found in the cache
@@ -326,7 +323,7 @@ class MelluneWindowManagerProxy @Inject constructor() : WindowManagerProxy(Utili
     }
 
     companion object {
-        /** Whether this device folds: the single check, for DisplayController too. */
+        // Whether this device folds: the single check, for DisplayController too.
         @JvmStatic
         fun isFoldable(context: Context): Boolean = Utilities.ATLEAST_R &&
             context.packageManager.hasSystemFeature(PackageManager.FEATURE_SENSOR_HINGE_ANGLE)

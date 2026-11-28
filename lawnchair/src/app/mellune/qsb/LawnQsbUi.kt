@@ -55,9 +55,7 @@ import app.mellune.ui.util.preview.PreviewMellune
 import com.android.launcher3.R
 import com.android.launcher3.util.Themes
 
-/**
- * Enum representing the unique identifiers for icons displayed within the Quick Search Bar (QSB).
- */
+// Enum representing the unique identifiers for icons displayed within the Quick Search Bar (QSB).
 enum class QsbIconId {
     SEARCH,
     MIC,
@@ -295,9 +293,7 @@ fun rememberAllAppsQsbState(
     }
 }
 
-/**
- * Calculates the corner radius for the Hotseat Quick Search Bar (QSB) based on a scaling factor.
- */
+// Calculates the corner radius for the Hotseat Quick Search Bar (QSB) based on a scaling factor.
 fun getHotseatQsbCornerRadius(context: Context, cornerRadiusFactor: Float): Float {
     val resources = context.resources
     val qsbWidgetHeight = resources.getDimension(R.dimen.qsb_widget_height)
@@ -306,9 +302,7 @@ fun getHotseatQsbCornerRadius(context: Context, cornerRadiusFactor: Float): Floa
     return innerHeight / 2 * cornerRadiusFactor
 }
 
-/**
- * Calculates the default background color for the Hotseat Quick Search Bar (QSB).
- */
+// Calculates the default background color for the Hotseat Quick Search Bar (QSB).
 fun getHotseatBackgroundColor(context: Context, themed: Boolean, themedBackgroundColor: Int? = null): Int {
     return if (themed) {
         themedBackgroundColor ?: Themes.getColorBackgroundFloating(context)

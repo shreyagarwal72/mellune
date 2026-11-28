@@ -20,10 +20,7 @@ import com.android.launcher3.R
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
-/**
- * Provides actionable quick-toggle system tiles (Flashlight, Wi-Fi, Bluetooth, Volume,
- * Dark theme, Night Light, Airplane mode) directly inside App Drawer search.
- */
+// Provides actionable quick-toggle system tiles (Flashlight, Wi-Fi, Bluetooth, Volume, Dark theme, Night Light, Airplane mode) directly inside App Drawer search.
 object QuickSettingsSearchProvider : SearchProvider {
 
     const val EXTRA_QUICK_TOGGLE_ID = "quick_toggle_id"
@@ -172,9 +169,7 @@ object QuickSettingsSearchProvider : SearchProvider {
         emit(matches)
     }
 
-    /**
-     * Toggles the device camera torch in-place when available and returns the updated state string.
-     */
+    // Toggles the device camera torch in-place when available and returns the updated state string.
     fun toggleFlashlight(context: Context): String? {
         val cameraManager = context.getSystemService(CameraManager::class.java) ?: return null
         ensureTorchCallback(context)

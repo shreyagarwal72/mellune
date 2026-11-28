@@ -43,10 +43,7 @@ import app.mellune.preferences2.preferenceManager2
 import com.android.launcher3.R
 import kotlin.math.roundToInt
 
-/**
- * Petal-inspired Material 3 Expressive modal bottom sheet with live Android 12+
- * window blur, frosted glass surface, and specular edge highlight.
- */
+// Petal-inspired Material 3 Expressive modal bottom sheet with live Android 12+ window blur, frosted glass surface, and specular edge highlight.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MelluneModalBottomSheet(

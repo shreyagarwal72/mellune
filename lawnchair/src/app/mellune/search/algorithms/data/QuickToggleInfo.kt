@@ -3,9 +3,7 @@ package app.mellune.search.algorithms.data
 import android.content.Intent
 import androidx.annotation.DrawableRes
 
-/**
- * Domain model representing an actionable system quick-toggle tile in drawer search.
- */
+// Domain model representing an actionable system quick-toggle tile in drawer search.
 data class QuickToggleInfo(
     val id: String,
     val title: String,

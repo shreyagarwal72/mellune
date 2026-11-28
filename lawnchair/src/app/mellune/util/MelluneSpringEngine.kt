@@ -73,9 +73,7 @@ object MelluneSpringEngine {
     private var appliedWorkspaceBlur = false
     private var transitionGeneration = 0
 
-    /**
-     * Triggers 3-layer app-open parallax when launching an item from the workspace or hotseat.
-     */
+    // Triggers 3-layer app-open parallax when launching an item from the workspace or hotseat.
     fun playAppOpenParallax(
         workspace: Workspace<*>?,
         hotseat: Hotseat?,
@@ -122,9 +120,7 @@ object MelluneSpringEngine {
         )
     }
 
-    /**
-     * Triggers 3-layer return parallax when resuming home after closing or leaving an app.
-     */
+    // Triggers 3-layer return parallax when resuming home after closing or leaving an app.
     fun playAppCloseParallax(
         workspace: Workspace<*>?,
         hotseat: Hotseat?,
@@ -223,9 +219,7 @@ object MelluneSpringEngine {
         }
     }
 
-    /**
-     * Triggers staggered 3-layer bloom parallax when unlocking onto the home screen.
-     */
+    // Triggers staggered 3-layer bloom parallax when unlocking onto the home screen.
     /**
      * Triggers 3-layer unlock parallax when returning from keyguard / screen-off to home.
      * Supports Pixel Launcher 17's concentric Ring-Appear reveal and API 33+ AGSL unlock shimmer.
@@ -334,10 +328,7 @@ object MelluneSpringEngine {
         }
     }
 
-    /**
-     * Triggers flagship self-created spring choreography when returning to the home screen
-     * via gesture swipe-up, 3-button Home, or predictive back-to-home.
-     */
+    // Triggers flagship self-created spring choreography when returning to the home screen via gesture swipe-up, 3-button Home, or predictive back-to-home.
     @JvmOverloads
     fun playHomeReturnChoreography(
         workspace: Workspace<*>?,
@@ -608,9 +599,7 @@ object MelluneSpringEngine {
         }
     }
 
-    /**
-     * Plays immediate tactile sink on the tapped icon at launch start.
-     */
+    // Plays immediate tactile sink on the tapped icon at launch start.
     fun playLaunchSink(view: View) {
         trackChild(view)
         animateSpring(view, DynamicAnimation.SCALE_X, 0.86f, STIFFNESS_TACTILE, DAMPING_TACTILE)
@@ -618,9 +607,7 @@ object MelluneSpringEngine {
         animateSpring(view, DynamicAnimation.ALPHA, 0.92f, STIFFNESS_TACTILE, DAMPING_SMOOTH)
     }
 
-    /**
-     * Rebounds a launched icon back to resting scale and full opacity.
-     */
+    // Rebounds a launched icon back to resting scale and full opacity.
     fun playReturnRebound(view: View) {
         trackChild(view)
         val startScale = if (view.scaleX < 0.94f) view.scaleX else 0.84f
@@ -645,9 +632,7 @@ object MelluneSpringEngine {
         animateSpring(view, DynamicAnimation.ALPHA, 1.0f, STIFFNESS_RETURN_ICON, DAMPING_SMOOTH)
     }
 
-    /**
-     * Immediately resets any parallax transforms, blur, and wallpaper zoom to resting values.
-     */
+    // Immediately resets any parallax transforms, blur, and wallpaper zoom to resting values.
     fun resetRestState(
         workspace: Workspace<*>?,
         hotseat: Hotseat?,

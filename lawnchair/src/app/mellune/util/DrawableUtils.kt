@@ -17,9 +17,7 @@ fun GradientDrawable.getCornerRadiiCompat(): FloatArray? = try {
     null
 }
 
-/** Create a plain icon with [drawable] in the centre as fallback for file preview.
- *
- * For small icon search targets, use [createSmallSearchResultBitmap] instead. */
+// Create a plain icon with [drawable] in the centre as fallback for file preview. For small icon search targets, use [createSmallSearchResultBitmap] instead.
 fun createFilePreviewFallbackBitmap(context: Context, @DrawableRes drawable: Int): Bitmap {
     val width = context.resources.getDimensionPixelSize(R.dimen.search_row_files_preview_width)
     val height = context.resources.getDimensionPixelSize(R.dimen.search_row_files_preview_height)
@@ -42,9 +40,7 @@ fun createFilePreviewFallbackBitmap(context: Context, @DrawableRes drawable: Int
     return bitmap
 }
 
-/** Create a plain icon with [drawable] in the centre as small icon for search target.
- *
- * For file preview, use [createFilePreviewFallbackBitmap] instead. */
+// Create a plain icon with [drawable] in the centre as small icon for search target. For file preview, use [createFilePreviewFallbackBitmap] instead.
 fun createSmallSearchResultBitmap(context: Context, @DrawableRes drawable: Int): Bitmap {
     val iconSize = context.resources.getDimensionPixelSize(android.R.dimen.app_icon_size)
     val bitmap = createBitmap(iconSize, iconSize)
@@ -64,7 +60,7 @@ fun createSmallSearchResultBitmap(context: Context, @DrawableRes drawable: Int):
     return bitmap
 }
 
-/** Create a plain icon with [text] in the centre as fallback for contacts search. */
+// Create a plain icon with [text] in the centre as fallback for contacts search.
 fun createTextBitmap(context: Context, text: String): Bitmap {
     val iconSize = context.resources.getDimensionPixelSize(android.R.dimen.app_icon_size)
     val bitmap = createBitmap(iconSize, iconSize)

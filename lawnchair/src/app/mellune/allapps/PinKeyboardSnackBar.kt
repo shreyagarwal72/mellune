@@ -46,9 +46,7 @@ import com.android.launcher3.R
 import com.android.launcher3.views.ActivityContext
 import kotlinx.coroutines.launch
 
-/**
- * Floating snackbar prompting users to pin the keyboard when opening app drawer search.
- */
+// Floating snackbar prompting users to pin the keyboard when opening app drawer search.
 @SuppressLint("ViewConstructor")
 class PinKeyboardSnackBar(
     context: Context,

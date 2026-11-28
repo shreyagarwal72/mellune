@@ -255,7 +255,7 @@ fun getCustomFolderColor(context: Context): Int {
     return if (Utilities.isDarkTheme(context)) entry.darkColor(context) else lightColor
 }
 
-/** Closed-folder preview circle color (includes preview opacity). */
+// Closed-folder preview circle color (includes preview opacity).
 fun resolveFolderPreviewColor(context: Context): Int {
     val custom = getCustomFolderColor(context)
     val base = if (custom != 0) {
@@ -266,10 +266,7 @@ fun resolveFolderPreviewColor(context: Context): Int {
     return ColorUtils.setAlphaComponent(base, getFolderPreviewAlpha(context))
 }
 
-/**
- * Open-folder background fill color.
- * Opacity is applied separately via [getFolderBackgroundAlpha] on the drawable.
- */
+// Open-folder background fill color. Opacity is applied separately via [getFolderBackgroundAlpha] on the drawable.
 fun resolveFolderBackgroundColor(context: Context): Int {
     val custom = getCustomFolderColor(context)
     return if (custom != 0) {
@@ -279,7 +276,7 @@ fun resolveFolderBackgroundColor(context: Context): Int {
     }
 }
 
-/** Apply Mellune custom allapps colour to the provided colour */
+// Apply Mellune custom allapps colour to the provided colour
 private fun getAllAppsBaseColor(context: Context, defaultColor: Int): Int {
     val prefs2 = PreferenceManager2.getInstance(context)
     val colorOptions: ColorOption = prefs2.appDrawerBackgroundColor.firstCached()
@@ -288,7 +285,7 @@ private fun getAllAppsBaseColor(context: Context, defaultColor: Int): Int {
     return ColorUtils.setAlphaComponent(baseColor, 255)
 }
 
-/** Apply Mellune custom allapps opacity and colour to the provided colour */
+// Apply Mellune custom allapps opacity and colour to the provided colour
 fun getAllAppsBackgroundColor(context: Context, defaultColor: Int): Int {
     val prefs = PreferenceManager.getInstance(context)
     val userOpacity = prefs.drawerOpacity.get()
@@ -406,10 +403,7 @@ private fun versionParser(version: Long): List<Int> {
 
 // pE-TODO: Make this actually sensible because the writing is really non-sense after re-reading for fourth time
 
-/**
- * Get both current and APK version for the purpose of comparing them.
- * Returns a [Pair] of (current build version, apk build version) or null if parsing fails.
- */
+// Get both current and APK version for the purpose of comparing them. Returns a [Pair] of (current build version, apk build version) or null if parsing fails.
 fun Context.getApkVersionComparison(apkFile: File): Pair<List<Int>, List<Int>>? {
     val pm = packageManager
 
@@ -439,10 +433,7 @@ fun Context.getApkVersionComparison(apkFile: File): Pair<List<Int>, List<Int>>? 
 
 // pE-TODO: Make this actually sensible because the writing is really non-sense after re-reading for fourth time
 
-/**
- * Get current version for the purpose of comparing them.
- * Returns a [Pair] of (current build version, apk build version else null)
- */
+// Get current version for the purpose of comparing them. Returns a [Pair] of (current build version, apk build version else null)
 fun Context.getApkVersionComparison(): Pair<List<Int>, Nothing?> {
     val pm = packageManager
 
@@ -513,10 +504,7 @@ fun String.toTitleCase(): String = splitToSequence(" ")
     .map { word -> word.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() } }
     .joinToString(" ")
 
-/**
- * Calculate an `inSampleSize` as a power of 2 so that a decoded bitmap stays as small as possible
- * while both dimensions remain >= [reqWidth] / [reqHeight].
- */
+// Calculate an `inSampleSize` as a power of 2 so that a decoded bitmap stays as small as possible while both dimensions remain >= [reqWidth] / [reqHeight].
 fun calculateInSampleSize(rawWidth: Int, rawHeight: Int, reqWidth: Int, reqHeight: Int): Int {
     var inSampleSize = 1
     if (rawHeight > reqHeight || rawWidth > reqWidth) {

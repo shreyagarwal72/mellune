@@ -46,7 +46,7 @@ internal fun Color.setLuminance(@FloatRange(from = 0.0, to = 100.0) newLuminance
         .convert(ColorSpaces.Srgb)
 }
 
-/** Helper method from monet ColorUtils.java */
+// Helper method from monet ColorUtils.java
 private fun labInvf(ft: Float): Float {
     val e = 216f / 24389f
     val kappa = 24389f / 27f

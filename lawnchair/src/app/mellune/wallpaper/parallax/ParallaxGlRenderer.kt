@@ -13,27 +13,24 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.max
 
-/** Camera state consumed by [ParallaxGlRenderer.draw]. All values are already smoothed. */
+// Camera state consumed by [ParallaxGlRenderer.draw]. All values are already smoothed.
 class ParallaxCamera {
-    /** Camera offset in -1..1 (tilt plus home-page scroll). */
+    // Camera offset in -1..1 (tilt plus home-page scroll).
     var x = 0f
     var y = 0f
 
-    /** 0 = rest. Positive pushes the camera into the scene; also drives the blur. */
+    // 0 = rest. Positive pushes the camera into the scene; also drives the blur.
     var dolly = 0f
 
-    /** Dolly focal point in screen UV (0..1, y down). */
+    // Dolly focal point in screen UV (0..1, y down).
     var focalU = 0.5f
     var focalV = 0.5f
 
-    /** Overall effect strength (user intensity). */
+    // Overall effect strength (user intensity).
     var strength = 1f
 }
 
-/**
- * Minimal EGL + GLES2 renderer for the depth-parallax wallpaper. Every method must be called
- * from the single render thread that owns the EGL context.
- */
+// Minimal EGL + GLES2 renderer for the depth-parallax wallpaper. Every method must be called from the single render thread that owns the EGL context.
 class ParallaxGlRenderer {
     private var display: EGLDisplay = EGL14.EGL_NO_DISPLAY
     private var context: EGLContext = EGL14.EGL_NO_CONTEXT
@@ -91,7 +88,7 @@ class ParallaxGlRenderer {
         return context != EGL14.EGL_NO_CONTEXT
     }
 
-    /** Attaches a window surface and prepares GL state. Returns false if EGL is unavailable. */
+    // Attaches a window surface and prepares GL state. Returns false if EGL is unavailable.
     fun createSurface(target: Surface): Boolean {
         if (!initEgl()) return false
         destroySurface()
@@ -115,7 +112,7 @@ class ParallaxGlRenderer {
         surfaceH = max(1, h)
     }
 
-    /** Uploads the photo and depth map. Requires a current surface. */
+    // Uploads the photo and depth map. Requires a current surface.
     fun setImages(photo: Bitmap, depth: Bitmap) {
         if (!hasSurface) return
         if (texPhoto != 0) GLES20.glDeleteTextures(2, intArrayOf(texPhoto, texDepth), 0)

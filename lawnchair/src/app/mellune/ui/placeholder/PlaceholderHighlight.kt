@@ -30,14 +30,10 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.util.lerp
 import kotlin.math.max
 
-/**
- * A class which provides a brush to paint placeholder based on progress.
- */
+// A class which provides a brush to paint placeholder based on progress.
 @Stable
 interface PlaceholderHighlight {
-    /**
-     * The optional [AnimationSpec] to use when running the animation for this highlight.
-     */
+    // The optional [AnimationSpec] to use when running the animation for this highlight.
     val animationSpec: InfiniteRepeatableSpec<Float>?
 
     /**

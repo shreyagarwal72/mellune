@@ -16,10 +16,7 @@ import com.android.launcher3.model.data.WorkspaceItemInfo
 import com.android.launcher3.util.IntArray
 import com.android.launcher3.util.PackageManagerHelper
 
-/**
- * Custom model task to add folders with their items to the workspace.
- * This properly handles adding folders and then adding items to those folders.
- */
+// Custom model task to add folders with their items to the workspace. This properly handles adding folders and then adding items to those folders.
 class AddFoldersWithItemsTask(
     private val folders: List<FolderInfo>,
     private val onComplete: (() -> Unit)? = null,
@@ -110,10 +107,7 @@ class AddFoldersWithItemsTask(
         }
     }
 
-    /**
-     * Returns true if the shortcut already exists on the workspace.
-     * Based on AddWorkspaceItemsTask.shortcutExists
-     */
+    // Returns true if the shortcut already exists on the workspace. Based on AddWorkspaceItemsTask.shortcutExists
     private fun shortcutExists(
         dataModel: BgDataModel,
         intent: Intent?,

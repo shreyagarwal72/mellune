@@ -24,11 +24,7 @@ class BatteryStatusProvider(context: Context) :
         R.string.smartspace_battery_status,
         { smartspaceBatteryStatus },
     ) {
-    /** Feature Flag:
-     *
-     * Reports battery charging speed (slow/fast) in title.
-     *
-     * */
+    // Feature Flag: Reports battery charging speed (slow/fast) in title.
     private val showBatteryChargingSpeedsFlag = false
     private val batteryManager = context.getSystemService<BatteryManager>()
 

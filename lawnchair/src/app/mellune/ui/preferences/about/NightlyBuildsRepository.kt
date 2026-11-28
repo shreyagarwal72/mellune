@@ -243,10 +243,7 @@ private fun Context.requestInstallPermission() {
     }
 }
 
-/**
- * Checks if the downloaded APK file has a higher Major (AA) version than the currently
- * installed build.
- */
+// Checks if the downloaded APK file has a higher Major (AA) version than the currently installed build.
 private fun Context.isApkMajorVersionNewer(apkFile: File): Boolean {
     val (currentParsed, apkParsed) = getApkVersionComparison(apkFile) ?: return false
 

@@ -93,13 +93,13 @@ class UsageStatsRanker(private val context: Context) {
     }
 
     private data class UsageStatsWindow(
-        /** Weight period */
+        // Weight period
         val durationMs: Long,
-        /** Weight for when the app is presence in the usage window. It is merely just is this app appeared in the window, nothing more. */
+        // Weight for when the app is presence in the usage window. It is merely just is this app appeared in the window, nothing more.
         val presenceWeight: Double,
-        /** Weight for when the app is being in foreground */
+        // Weight for when the app is being in foreground
         val foregroundMinutesWeight: Double,
-        /** Weight for when was the app being used recently */
+        // Weight for when was the app being used recently
         val recencyWeight: Double,
     )
 

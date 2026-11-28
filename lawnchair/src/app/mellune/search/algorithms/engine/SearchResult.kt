@@ -10,10 +10,7 @@ import app.mellune.search.algorithms.data.RecentKeyword
 import app.mellune.search.algorithms.data.SettingInfo
 import com.android.launcher3.model.data.AppInfo
 
-/**
- * A clean, type-safe, internal representation of any possible search result.
- * This is the "domain model" for the search engine. It has no knowledge of the UI.
- */
+// A clean, type-safe, internal representation of any possible search result. This is the "domain model" for the search engine. It has no knowledge of the UI.
 sealed interface SearchResult {
     data class App(val data: AppInfo) : SearchResult
     data class Contact(val data: ContactInfo) : SearchResult

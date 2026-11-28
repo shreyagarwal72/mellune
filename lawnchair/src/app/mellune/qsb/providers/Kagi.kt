@@ -3,10 +3,7 @@ package app.mellune.qsb.providers
 import app.mellune.qsb.ThemingMethod
 import com.android.launcher3.R
 
-/**
- * Unified Kagi search provider that attempts to launch the Kagi mobile app first,
- * and falls back to opening the Kagi website if the app is not installed.
- */
+// Unified Kagi search provider that attempts to launch the Kagi mobile app first, and falls back to opening the Kagi website if the app is not installed.
 data object Kagi : QsbSearchProvider(
     id = "kagi",
     name = R.string.search_provider_kagi,

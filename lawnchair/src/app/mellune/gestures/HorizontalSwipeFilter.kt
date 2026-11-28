@@ -11,7 +11,7 @@ import kotlin.math.max
  */
 object HorizontalSwipeFilter {
 
-    /** The swipe is horizontal while |dy| stays below this multiple of |dx| (about 63 degrees). */
+    // The swipe is horizontal while |dy| stays below this multiple of |dx| (about 63 degrees).
     const val VERTICAL_DOMINANCE_RATIO = 2f
 
     /**

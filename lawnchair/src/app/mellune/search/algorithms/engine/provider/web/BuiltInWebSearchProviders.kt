@@ -23,9 +23,7 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-/**
- * Provides web search suggestions from Google.
- */
+// Provides web search suggestions from Google.
 object GoogleWebSearchProvider : WebSearchProvider {
 
     override val label = R.string.search_provider_google
@@ -46,9 +44,7 @@ object GoogleWebSearchProvider : WebSearchProvider {
         retrofit.create(GoogleService::class.java)
     }
 
-    /**
-     * The Retrofit service interface for Google suggestions.
-     */
+    // The Retrofit service interface for Google suggestions.
     private interface GoogleService {
         @GET("complete/search")
         suspend fun getSuggestions(
@@ -86,10 +82,7 @@ object GoogleWebSearchProvider : WebSearchProvider {
         return "https://google.com/search?q=$encodedQuery"
     }
 
-    /**
-     * Parses the unusual, non-JSON format that the Google suggest API returns.
-     * Example: `["query", ["suggestion1", "suggestion2"], [], {"some_metadata": "..."}]`
-     */
+    // Parses the unusual, non-JSON format that the Google suggest API returns. Example: `["query", ["suggestion1", "suggestion2"], [], {"some_metadata": "..."}]`
     private fun parseGoogleResponse(responseBody: String): List<String> {
         return try {
             val jsonArray = JSONArray(responseBody)
@@ -106,9 +99,7 @@ object GoogleWebSearchProvider : WebSearchProvider {
     override fun toString(): String = id
 }
 
-/**
- * Provides web search suggestions from DuckDuckGo.
- */
+// Provides web search suggestions from DuckDuckGo.
 object DuckDuckGoWebSearchProvider : WebSearchProvider {
     override val label = R.string.search_provider_duckduckgo
 
@@ -170,10 +161,7 @@ object DuckDuckGoWebSearchProvider : WebSearchProvider {
         return "https://duckduckgo.com/?q=$encodedQuery"
     }
 
-    /**
-     * Parses the DDG JSON response.
-     * Example: `[{"phrase":"suggestion1"},{"phrase":"suggestion2"}]`
-     */
+    // Parses the DDG JSON response. Example: `[{"phrase":"suggestion1"},{"phrase":"suggestion2"}]`
     private fun parseDuckDuckGoResponse(responseBody: String): List<String> {
         return try {
             val jsonElement = Json.parseToJsonElement(responseBody)
@@ -189,9 +177,7 @@ object DuckDuckGoWebSearchProvider : WebSearchProvider {
     override fun toString(): String = id
 }
 
-/**
- * Provides web search suggestions from StartPage.
- */
+// Provides web search suggestions from StartPage.
 object StartPageWebSearchProvider : WebSearchProvider {
     override val label = R.string.search_provider_startpage
 
@@ -210,9 +196,7 @@ object StartPageWebSearchProvider : WebSearchProvider {
         retrofit.create(StartPageService::class.java)
     }
 
-    /**
-     * The Retrofit service interface for StartPage suggestions.
-     */
+    // The Retrofit service interface for StartPage suggestions.
     private interface StartPageService {
         @GET("suggestions")
         suspend fun getSuggestions(
@@ -251,10 +235,7 @@ object StartPageWebSearchProvider : WebSearchProvider {
         return "https://www.startpage.com/do/search?query=$encodedQuery&cat=web"
     }
 
-    /**
-     * Parses the StartPage OpenSearch JSON response.
-     * Example: `["query", ["suggestion1", "suggestion2"]]`
-     */
+    // Parses the StartPage OpenSearch JSON response. Example: `["query", ["suggestion1", "suggestion2"]]`
     internal fun parseStartPageResponse(responseBody: String): List<String> {
         return try {
             val jsonArray = JSONArray(responseBody)
@@ -271,9 +252,7 @@ object StartPageWebSearchProvider : WebSearchProvider {
     override fun toString(): String = id
 }
 
-/**
- * Provides web search suggestions from StartPage EU.
- */
+// Provides web search suggestions from StartPage EU.
 object StartPageEUWebSearchProvider : WebSearchProvider {
     override val label = R.string.search_provider_startpage_eu
 
@@ -335,9 +314,7 @@ object StartPageEUWebSearchProvider : WebSearchProvider {
     override fun toString(): String = id
 }
 
-/**
- * Provides web search suggestions from Kagi.
- */
+// Provides web search suggestions from Kagi.
 object KagiWebSearchProvider : WebSearchProvider {
     override val label = R.string.search_provider_kagi
 
@@ -358,9 +335,7 @@ object KagiWebSearchProvider : WebSearchProvider {
         retrofit.create(KagiService::class.java)
     }
 
-    /**
-     * The Retrofit service interface for Kagi suggestions.
-     */
+    // The Retrofit service interface for Kagi suggestions.
     private interface KagiService {
         @GET("api/autosuggest")
         suspend fun getSuggestions(

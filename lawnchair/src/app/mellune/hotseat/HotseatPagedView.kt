@@ -12,9 +12,7 @@ import com.android.launcher3.R
 import com.android.launcher3.Workspace
 import com.android.launcher3.pageindicators.PageIndicatorDots
 
-/**
- * Horizontally pageable container for dock [CellLayout] pages.
- */
+// Horizontally pageable container for dock [CellLayout] pages.
 class HotseatPagedView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -120,7 +118,7 @@ class HotseatPagedView @JvmOverloads constructor(
         return super.onTouchEvent(ev)
     }
 
-    /** Returns the page CellLayout under the given x in this view's coordinates. */
+    // Returns the page CellLayout under the given x in this view's coordinates.
     fun findPageAtLocalX(x: Float): CellLayout? {
         val width = measuredWidth
         if (width <= 0 || childCount == 0) {

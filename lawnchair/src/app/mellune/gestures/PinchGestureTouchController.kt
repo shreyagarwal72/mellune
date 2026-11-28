@@ -13,9 +13,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
-/**
- * Detects pinch-in and pinch-out gestures on the workspace (Nova-style desktop gestures).
- */
+// Detects pinch-in and pinch-out gestures on the workspace (Nova-style desktop gestures).
 class PinchGestureTouchController(
     private val launcher: MelluneLauncher,
     private val gestureController: GestureController,

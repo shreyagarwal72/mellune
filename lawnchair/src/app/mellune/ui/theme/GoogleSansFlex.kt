@@ -12,11 +12,7 @@ import com.android.launcher3.R
 object GoogleSansFlex {
     object Display {
         object Normal {
-            /**
-             * Google Sans Flex Normal (400), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Normal (400), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Large = FontFamily(
                 Font(
@@ -39,11 +35,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Normal (400), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Normal (400), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Medium = FontFamily(
                 Font(
@@ -66,11 +58,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Normal (400), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Normal (400), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Small = FontFamily(
                 Font(
@@ -94,11 +82,7 @@ object GoogleSansFlex {
             )
         }
         object Emphasized {
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Large = FontFamily(
                 Font(
@@ -122,11 +106,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Medium = FontFamily(
                 Font(
@@ -150,11 +130,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Small = FontFamily(
                 Font(
@@ -181,11 +157,7 @@ object GoogleSansFlex {
     }
     object Headline {
         object Normal {
-            /**
-             * Google Sans Flex Normal (400), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Normal (400), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Large = FontFamily(
                 Font(
@@ -208,11 +180,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Normal (400), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Normal (400), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Medium = FontFamily(
                 Font(
@@ -235,11 +203,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Normal (400), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Normal (400), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Small = FontFamily(
                 Font(
@@ -263,11 +227,7 @@ object GoogleSansFlex {
             )
         }
         object Emphasized {
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Large = FontFamily(
                 Font(
@@ -291,11 +251,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Medium = FontFamily(
                 Font(
@@ -319,11 +275,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Small = FontFamily(
                 Font(
@@ -350,11 +302,7 @@ object GoogleSansFlex {
     }
     object Title {
         object Normal {
-            /**
-             * Google Sans Flex Medium (500), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Medium (500), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Large = FontFamily(
                 Font(
@@ -376,11 +324,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Medium (500), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Medium = FontFamily(
                 Font(
@@ -403,11 +347,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Medium (500), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Small = FontFamily(
                 Font(
@@ -431,11 +371,7 @@ object GoogleSansFlex {
             )
         }
         object Emphasized {
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Large = FontFamily(
                 Font(
@@ -459,11 +395,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Medium = FontFamily(
                 Font(
@@ -487,11 +419,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Small = FontFamily(
                 Font(
@@ -518,11 +446,7 @@ object GoogleSansFlex {
     }
     object Body {
         object Normal {
-            /**
-             * Google Sans Flex Normal (400), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Normal (400), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Large = FontFamily(
                 Font(
@@ -545,11 +469,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Normal (400), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Normal (400), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Medium = FontFamily(
                 Font(
@@ -572,11 +492,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Normal (400), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Normal (400), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Small = FontFamily(
                 Font(
@@ -600,11 +516,7 @@ object GoogleSansFlex {
             )
         }
         object Emphasized {
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Large = FontFamily(
                 Font(
@@ -628,11 +540,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Medium = FontFamily(
                 Font(
@@ -656,11 +564,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Medium (500), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Small = FontFamily(
                 Font(
@@ -687,11 +591,7 @@ object GoogleSansFlex {
     }
     object Label {
         object Normal {
-            /**
-             * Google Sans Flex Medium (500), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Medium (500), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Small = FontFamily(
                 Font(
@@ -714,11 +614,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Medium (500), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Medium = FontFamily(
                 Font(
@@ -741,11 +637,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Medium (500), Normal
-             *
-             * Fallback to Google Sans for unsupported glyphs
-             **/
+            // Google Sans Flex Medium (500), Normal Fallback to Google Sans for unsupported glyphs
             @OptIn(ExperimentalTextApi::class)
             val Large = FontFamily(
                 Font(
@@ -769,11 +661,7 @@ object GoogleSansFlex {
             )
         }
         object Emphasized {
-            /**
-             * Google Sans Flex Semibold (600), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Semibold (600), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Small = FontFamily(
                 Font(
@@ -797,11 +685,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Semibold (600), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Semibold (600), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Medium = FontFamily(
                 Font(
@@ -825,11 +709,7 @@ object GoogleSansFlex {
                 ),
             )
 
-            /**
-             * Google Sans Flex Semibold (600), Emphasized
-             *
-             * Fallback to Google Sans for unsupported glyphs (no round variation settings)
-             **/
+            // Google Sans Flex Semibold (600), Emphasized Fallback to Google Sans for unsupported glyphs (no round variation settings)
             @OptIn(ExperimentalTextApi::class)
             val Large = FontFamily(
                 Font(
