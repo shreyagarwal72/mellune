@@ -92,7 +92,14 @@ object MelluneSpringEngine {
             animateSpring(workspace, DynamicAnimation.SCALE_X, 0.95f, STIFFNESS_MID, DAMPING_SMOOTH)
             animateSpring(workspace, DynamicAnimation.SCALE_Y, 0.95f, STIFFNESS_MID, DAMPING_SMOOTH)
             animateSpring(workspace, DynamicAnimation.ALPHA, 0.94f, STIFFNESS_MID, DAMPING_SMOOTH)
-            animateWorkspaceBlur(workspace, targetRadius = LAUNCH_BLUR_RADIUS, durationMs = 180L)
+            val bloomConfig = FrostedBloomController.readConfig(context)
+            if (bloomConfig.canBlurRenderEffect) {
+                animateWorkspaceBlur(
+                    workspace,
+                    targetRadius = LAUNCH_BLUR_RADIUS * bloomConfig.blurStrength,
+                    durationMs = 180L,
+                )
+            }
 
             spreadSurroundingItems(
                 container = currentPageContainer(workspace),

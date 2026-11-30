@@ -55,7 +55,9 @@ import app.mellune.root.RootNotAvailableException
 import app.mellune.theme.ThemeProvider
 import app.mellune.ui.popup.LauncherOptionsPopup
 import app.mellune.ui.popup.MelluneShortcut
+import app.mellune.util.FrostedBloomController
 import app.mellune.util.MelluneSpringEngine
+import com.android.quickstep.util.AnimUtils
 import app.mellune.util.getThemedIconPacksInstalled
 import app.mellune.util.unsafeLazy
 import app.mellune.views.MelluneFloatingSurfaceView
@@ -147,7 +149,11 @@ class MelluneLauncher : QuickstepLauncher() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (!hasFocus || stateManager.state != LauncherState.NORMAL) return
+        if (!hasFocus) {
+            FrostedBloomController.onWindowFocusLost()
+            return
+        }
+        if (stateManager.state != LauncherState.NORMAL) return
         consumePendingUnlockParallax()
     }
 
@@ -532,7 +538,7 @@ class MelluneLauncher : QuickstepLauncher() {
         val wrapper = runCatching {
             super.getActivityLaunchOptions(v, item)
         }.getOrElse {
-            getActivityLaunchOptionsDefault(v)
+            getActivityLaunchOptionsDefault(v, item)
         }
         if (v is BubbleTextView) {
             wrapper.onEndCallback.add(
@@ -549,47 +555,62 @@ class MelluneLauncher : QuickstepLauncher() {
         return wrapper
     }
 
-    private fun getActivityLaunchOptionsDefault(v: View?): ActivityOptionsWrapper {
-        if (v == null) {
-            return ActivityOptionsWrapper(
-                Utilities.allowBGLaunch(ActivityOptions.makeBasic()),
-                RunnableList(),
+    private fun getActivityLaunchOptionsDefault(v: View?, item: ItemInfo?): ActivityOptionsWrapper {
+        val callback = RunnableList()
+        val bloomStarted = FrostedBloomController.startModeB(this, v, item, callback)
+        val options = if (bloomStarted) {
+            Utilities.allowBGLaunch(
+                ActivityOptions.makeCustomAnimation(
+                    this,
+                    R.anim.frosted_bloom_app_enter,
+                    0,
+                ),
+            )
+        } else if (v == null) {
+            Utilities.allowBGLaunch(ActivityOptions.makeBasic())
+        } else {
+            var left = 0
+            var top = 0
+            var width = v.measuredWidth
+            var height = v.measuredHeight
+            if (v is BubbleTextView) {
+                // Launch from center of icon, not entire view
+                val icon: Drawable? = v.icon
+                if (icon != null) {
+                    val bounds = icon.bounds
+                    left = (width - bounds.width()) / 2
+                    top = v.paddingTop
+                    width = bounds.width()
+                    height = bounds.height()
+                }
+            }
+            Utilities.allowBGLaunch(
+                ActivityOptions.makeClipRevealAnimation(
+                    v,
+                    left,
+                    top,
+                    width,
+                    height,
+                ),
             )
         }
-        var left = 0
-        var top = 0
-        var width = v.measuredWidth
-        var height = v.measuredHeight
-        if (v is BubbleTextView) {
-            // Launch from center of icon, not entire view
-            val icon: Drawable? = v.icon
-            if (icon != null) {
-                val bounds = icon.bounds
-                left = (width - bounds.width()) / 2
-                top = v.paddingTop
-                width = bounds.width()
-                height = bounds.height()
-            }
-        }
-        val options = Utilities.allowBGLaunch(
-            ActivityOptions.makeClipRevealAnimation(
-                v,
-                left,
-                top,
-                width,
-                height,
-            ),
-        )
         if (Utilities.ATLEAST_T) {
             options.splashScreenStyle = SplashScreen.SPLASH_SCREEN_STYLE_ICON
         }
-        options.launchDisplayId = if (v.display != null) v.display.displayId else Display.DEFAULT_DISPLAY
-        val callback = RunnableList()
+        if (v?.display != null) {
+            options.launchDisplayId = v.display.displayId
+        } else {
+            options.launchDisplayId = Display.DEFAULT_DISPLAY
+        }
+        val endCallback = AnimUtils.completeRunnableListCallback(callback, this)
+        options.setOnAnimationAbortListener(endCallback)
+        options.setOnAnimationFinishedListener(endCallback)
         return ActivityOptionsWrapper(options, callback)
     }
 
     override fun onResume() {
         super.onResume()
+        FrostedBloomController.dismissIfShowing(fadeOut = true)
         val isNormalState = stateManager.state == LauncherState.NORMAL
         if (isNormalState && consumePendingUnlockParallax()) {
             // Unlock parallax handles wallpaper zoom, staggered icons, and hotseat bloom.

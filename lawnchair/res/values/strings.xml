@@ -1186,6 +1186,20 @@
     <string name="widget_picker_blur_label">Widget picker blur</string>
     <string name="widget_picker_blur_desc">Blur the wallpaper and home screen behind the widget picker</string>
 
+    <!-- Frosted Bloom App Open -->
+    <string name="app_open_bloom_category">App open animation</string>
+    <string name="app_open_bloom_label">Frosted bloom</string>
+    <string name="app_open_bloom_desc">Wash the home screen in the app icon\'s color with a frosted card reveal when launching apps</string>
+    <string name="app_open_bloom_style_label">Bloom style</string>
+    <string name="app_open_bloom_style_frosted">Frosted glass</string>
+    <string name="app_open_bloom_style_flat">Flat tint</string>
+    <string name="app_open_bloom_blur_strength_label">Blur strength</string>
+    <string name="app_open_bloom_sparkles_label">Tap sparkles</string>
+    <string name="app_open_bloom_sparkles_desc">Show subtle sparkle particles on icon tap</string>
+    <string name="app_open_bloom_color_mode_label">Wash color source</string>
+    <string name="app_open_bloom_color_icon">App icon color</string>
+    <string name="app_open_bloom_color_fixed">Theme accent</string>
+
     <!-- Home Return Animations -->
     <string name="home_return_category">Home return animations</string>
     <string name="home_return_animations_label">Flagship return animations</string>

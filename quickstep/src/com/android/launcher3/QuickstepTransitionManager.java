@@ -184,6 +184,7 @@ import java.util.List;
 import java.util.Map.Entry;
 
 import app.mellune.compat.MelluneQuickstepCompat;
+import app.mellune.util.FrostedBloomController;
 
 /**
  * Manages the opening and closing app transitions from Launcher
@@ -478,8 +479,9 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
                 v, appTargets, wallpaperTargets, nonAppTargets, launcherClosing);
         windowAnimator.setStartDelay(startDelay);
         anim.play(windowAnimator);
-        if (launcherClosing) {
-            // Delay animation by a frame to avoid jank.
+        if (launcherClosing && !mLauncher.isInState(NORMAL)) {
+            // Delay animation by a frame to avoid jank. In NORMAL state, MelluneSpringEngine
+            // already drives workspace and hotseat springs across app open/close.
             Pair<AnimatorSet, Runnable> launcherContentAnimator =
                     getLauncherContentAnimator(true /* isAppOpening */, startDelay, false);
             anim.play(launcherContentAnimator.first);
@@ -767,12 +769,57 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
         RectF tmpRectF = new RectF();
         Point tmpPos = new Point();
 
+        final FrostedBloomController.ModeASession bloomSession = FrostedBloomController.startModeA(
+                mLauncher,
+                v,
+                (v != null && v.getTag() instanceof ItemInfo) ? (ItemInfo) v.getTag() : null,
+                appTargetsAreTranslucent);
+        final SurfaceControl bloomBlurLayer;
+        final int bloomMaxBlurPx;
+        if (!appTargetsAreTranslucent && launcherClosing
+                && mLauncher.getStateManager().getState() != OVERVIEW
+                && FrostedBloomController.canBlurWindow(mLauncher)) {
+            ViewRootImpl viewRootImpl = mDragLayer.getViewRootImpl();
+            SurfaceControl parent = viewRootImpl != null ? viewRootImpl.getSurfaceControl() : null;
+            if (parent != null && parent.isValid()) {
+                bloomBlurLayer = new SurfaceControl.Builder()
+                        .setName("FrostedBloomBlur")
+                        .setParent(parent)
+                        .setOpaque(false)
+                        .setHidden(false)
+                        .setEffectLayer()
+                        .build();
+                bloomMaxBlurPx = FrostedBloomController.getTargetWindowBlurRadiusPx(mLauncher);
+            } else {
+                bloomBlurLayer = null;
+                bloomMaxBlurPx = 0;
+            }
+        } else {
+            bloomBlurLayer = null;
+            bloomMaxBlurPx = 0;
+        }
+
         AnimatorSet animatorSet = new AnimatorSet();
         ValueAnimator appAnimator = ValueAnimator.ofFloat(0, 1);
         appAnimator.setDuration(APP_LAUNCH_DURATION);
         appAnimator.setInterpolator(LINEAR);
         appAnimator.addListener(floatingView);
         appAnimator.addListener(new AnimatorListenerAdapter() {
+            private boolean mBloomCleanedUp = false;
+
+            private void cleanupBloom() {
+                if (mBloomCleanedUp) return;
+                mBloomCleanedUp = true;
+                if (bloomSession != null) {
+                    bloomSession.finish();
+                }
+                if (bloomBlurLayer != null) {
+                    try (SurfaceControl.Transaction t = new SurfaceControl.Transaction()) {
+                        t.remove(bloomBlurLayer).apply();
+                    }
+                }
+            }
+
             @Override
             public void onAnimationStart(Animator animation) {
                 LauncherTaskbarUIController taskbarController = mLauncher.getTaskbarUIController();
@@ -787,6 +834,7 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
 
             @Override
             public void onAnimationEnd(Animator animation) {
+                cleanupBloom();
                 if (v instanceof BubbleTextView) {
                     ((BubbleTextView) v).setStayPressed(false);
                 }
@@ -795,6 +843,11 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
                     taskbarController.showEduOnAppLaunch();
                 }
                 openingTargets.release();
+            }
+
+            @Override
+            public void onAnimationCancel(Animator animation) {
+                cleanupBloom();
             }
         });
 
@@ -915,6 +968,10 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
                 floatingIconBounds.right += offsetX;
                 floatingIconBounds.bottom += offsetY;
 
+                if (bloomSession != null) {
+                    bloomSession.onUpdate(percent);
+                }
+
                 if (initOnly) {
                     // For the init pass, we want full alpha since the window is not yet ready.
                     floatingView.update(1f, floatingIconBounds, percent, 0f,
@@ -923,6 +980,13 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
                 }
 
                 SurfaceTransaction transaction = new SurfaceTransaction();
+                if (bloomBlurLayer != null && bloomMaxBlurPx > 0) {
+                    float blurEnv = percent < 0.45f
+                            ? (percent / 0.45f)
+                            : (percent > 0.65f ? Math.max(0f, 1f - (percent - 0.65f) / 0.35f) : 1f);
+                    transaction.forSurface(bloomBlurLayer)
+                            .setBackgroundBlurRadius(Math.round(bloomMaxBlurPx * blurEnv));
+                }
 
                 for (int i = appTargets.length - 1; i >= 0; i--) {
                     RemoteAnimationTarget target = appTargets[i];
@@ -1045,15 +1109,66 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
 
         RemoteAnimationTarget navBarTarget = openingTargets.getNavBarRemoteAnimationTarget();
 
+        final FrostedBloomController.ModeASession widgetBloomSession = FrostedBloomController.startModeA(
+                mLauncher,
+                v,
+                (v != null && v.getTag() instanceof ItemInfo) ? (ItemInfo) v.getTag() : null,
+                appTargetsAreTranslucent);
+        final SurfaceControl widgetBlurLayer;
+        final int widgetMaxBlurPx;
+        if (!appTargetsAreTranslucent && launcherClosing
+                && mLauncher.getStateManager().getState() != OVERVIEW
+                && FrostedBloomController.canBlurWindow(mLauncher)) {
+            ViewRootImpl viewRootImpl = mDragLayer.getViewRootImpl();
+            SurfaceControl parent = viewRootImpl != null ? viewRootImpl.getSurfaceControl() : null;
+            if (parent != null && parent.isValid()) {
+                widgetBlurLayer = new SurfaceControl.Builder()
+                        .setName("FrostedBloomWidgetBlur")
+                        .setParent(parent)
+                        .setOpaque(false)
+                        .setHidden(false)
+                        .setEffectLayer()
+                        .build();
+                widgetMaxBlurPx = FrostedBloomController.getTargetWindowBlurRadiusPx(mLauncher);
+            } else {
+                widgetBlurLayer = null;
+                widgetMaxBlurPx = 0;
+            }
+        } else {
+            widgetBlurLayer = null;
+            widgetMaxBlurPx = 0;
+        }
+
         AnimatorSet animatorSet = new AnimatorSet();
         ValueAnimator appAnimator = ValueAnimator.ofFloat(0, 1);
         appAnimator.setDuration(APP_LAUNCH_DURATION);
         appAnimator.setInterpolator(LINEAR);
         appAnimator.addListener(floatingView);
         appAnimator.addListener(new AnimatorListenerAdapter() {
+            private boolean mWidgetBloomCleanedUp = false;
+
+            private void cleanupWidgetBloom() {
+                if (mWidgetBloomCleanedUp) return;
+                mWidgetBloomCleanedUp = true;
+                if (widgetBloomSession != null) {
+                    widgetBloomSession.finish();
+                }
+                if (widgetBlurLayer != null) {
+                    try (SurfaceControl.Transaction t = new SurfaceControl.Transaction()) {
+                        t.remove(widgetBlurLayer).apply();
+                    }
+                }
+            }
+
             @Override
             public void onAnimationEnd(Animator animation) {
+                cleanupWidgetBloom();
                 openingTargets.release();
+            }
+
+            @Override
+            public void onAnimationCancel(Animator animation) {
+                cleanupWidgetBloom();
             }
         });
         floatingView.setFastFinishRunnable(animatorSet::end);
@@ -1093,6 +1208,10 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
 
             @Override
             public void onUpdate(float percent, boolean initOnly) {
+                if (widgetBloomSession != null) {
+                    widgetBloomSession.onUpdate(percent);
+                }
+
                 widgetBackgroundBounds.set(mDx.value - mWidth.value / 2f,
                         mDy.value - mHeight.value / 2f, mDx.value + mWidth.value / 2f,
                         mDy.value + mHeight.value / 2f);
@@ -1107,6 +1226,13 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
                         widgetBackgroundBounds.top);
 
                 SurfaceTransaction transaction = new SurfaceTransaction();
+                if (!initOnly && widgetBlurLayer != null && widgetMaxBlurPx > 0) {
+                    float blurEnv = percent < 0.45f
+                            ? (percent / 0.45f)
+                            : (percent > 0.65f ? Math.max(0f, 1f - (percent - 0.65f) / 0.35f) : 1f);
+                    transaction.forSurface(widgetBlurLayer)
+                            .setBackgroundBlurRadius(Math.round(widgetMaxBlurPx * blurEnv));
+                }
                 float floatingViewAlpha = appTargetsAreTranslucent ? 1 - mPreviewAlpha.value : 1;
                 for (int i = appTargets.length - 1; i >= 0; i--) {
                     RemoteAnimationTarget target = appTargets[i];

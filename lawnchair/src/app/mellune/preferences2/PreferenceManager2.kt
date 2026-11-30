@@ -870,6 +870,31 @@ class PreferenceManager2 @Inject constructor(
         defaultValue = true,
     )
 
+    val appOpenBloom = preference(
+        key = booleanPreferencesKey(name = "enable_app_open_bloom"),
+        defaultValue = true,
+    )
+
+    val appOpenBloomStyle = preference(
+        key = stringPreferencesKey(name = "app_open_bloom_style"),
+        defaultValue = "frosted",
+    )
+
+    val appOpenBloomBlurStrength = preference(
+        key = floatPreferencesKey(name = "app_open_bloom_blur_strength"),
+        defaultValue = 1.0f,
+    )
+
+    val appOpenBloomSparkles = preference(
+        key = booleanPreferencesKey(name = "enable_app_open_bloom_sparkles"),
+        defaultValue = true,
+    )
+
+    val appOpenBloomColorMode = preference(
+        key = stringPreferencesKey(name = "app_open_bloom_color_mode"),
+        defaultValue = "icon",
+    )
+
     val homeReturnAnimations = preference(
         key = booleanPreferencesKey(name = "enable_home_return_animations"),
         defaultValue = true,

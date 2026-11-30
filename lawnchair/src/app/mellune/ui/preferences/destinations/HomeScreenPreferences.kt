@@ -217,6 +217,63 @@ fun HomeScreenPreferences(
                 }
             }
         }
+        val bloomAdapter = prefs2.appOpenBloom.getAdapter()
+        val bloomStyleAdapter = prefs2.appOpenBloomStyle.getAdapter()
+        PreferenceGroup(heading = stringResource(id = R.string.app_open_bloom_category)) {
+            SwitchPreference(
+                adapter = bloomAdapter,
+                label = stringResource(id = R.string.app_open_bloom_label),
+                description = stringResource(id = R.string.app_open_bloom_desc),
+            )
+            ExpandAndShrink(visible = bloomAdapter.state.value) {
+                Column {
+                    val bloomStyleEntries = listOf(
+                        ListPreferenceEntry(
+                            value = "frosted",
+                            label = { stringResource(id = R.string.app_open_bloom_style_frosted) },
+                        ),
+                        ListPreferenceEntry(
+                            value = "flat",
+                            label = { stringResource(id = R.string.app_open_bloom_style_flat) },
+                        ),
+                    )
+                    ListPreference(
+                        adapter = bloomStyleAdapter,
+                        entries = bloomStyleEntries,
+                        label = stringResource(id = R.string.app_open_bloom_style_label),
+                    )
+                    ExpandAndShrink(visible = bloomStyleAdapter.state.value == "frosted") {
+                        SliderPreference(
+                            label = stringResource(id = R.string.app_open_bloom_blur_strength_label),
+                            adapter = prefs2.appOpenBloomBlurStrength.getAdapter(),
+                            step = 0.05F,
+                            valueRange = 0.3F..1.5F,
+                            showAsPercentage = true,
+                        )
+                    }
+                    SwitchPreference(
+                        adapter = prefs2.appOpenBloomSparkles.getAdapter(),
+                        label = stringResource(id = R.string.app_open_bloom_sparkles_label),
+                        description = stringResource(id = R.string.app_open_bloom_sparkles_desc),
+                    )
+                    val colorModeEntries = listOf(
+                        ListPreferenceEntry(
+                            value = "icon",
+                            label = { stringResource(id = R.string.app_open_bloom_color_icon) },
+                        ),
+                        ListPreferenceEntry(
+                            value = "fixed",
+                            label = { stringResource(id = R.string.app_open_bloom_color_fixed) },
+                        ),
+                    )
+                    ListPreference(
+                        adapter = prefs2.appOpenBloomColorMode.getAdapter(),
+                        entries = colorModeEntries,
+                        label = stringResource(id = R.string.app_open_bloom_color_mode_label),
+                    )
+                }
+            }
+        }
         val homeReturnAdapter = prefs2.homeReturnAnimations.getAdapter()
         PreferenceGroup(heading = stringResource(id = R.string.home_return_category)) {
             SwitchPreference(
