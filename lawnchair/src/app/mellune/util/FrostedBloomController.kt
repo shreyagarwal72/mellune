@@ -430,8 +430,8 @@ object FrostedBloomController {
 
         if (v is BubbleTextView) {
             val icon = v.icon
-            if (icon is FastBitmapDrawable && icon.iconColor != 0) {
-                return normalizeBloomColor(icon.iconColor, fallback)
+            if (icon is FastBitmapDrawable && icon.getIconColor() != 0) {
+                return normalizeBloomColor(icon.getIconColor(), fallback)
             }
             if (icon != null) {
                 val extracted = extractDominantFromDrawable(icon)
