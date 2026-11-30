@@ -9,9 +9,8 @@ import androidx.compose.ui.res.stringResource
 import app.mellune.gestures.config.GestureHandlerConfig
 import app.mellune.gestures.config.GestureHandlerOption
 import app.mellune.gestures.config.buildConfigFrom
-import app.mellune.gestures.config.filterGestureHandlerOptions
+import app.mellune.gestures.config.gestureHandlerOptions
 import app.mellune.preferences.getAdapter
-import app.mellune.preferences2.preferenceManager2
 import app.mellune.ui.preferences.components.controls.ClickablePreference
 import app.mellune.ui.preferences.components.layout.PreferenceLayoutLazyColumn
 import app.mellune.ui.preferences.components.layout.preferenceGroupItems
@@ -26,9 +25,7 @@ fun CreateActionsScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    val prefs2 = preferenceManager2()
-    val newOptions =
-        filterGestureHandlerOptions(deckLayoutEnabled = prefs2.deckLayout.getAdapter().state.value)
+    val newOptions = gestureHandlerOptions
 
     fun onClick(option: GestureHandlerOption) {
         scope.launch {

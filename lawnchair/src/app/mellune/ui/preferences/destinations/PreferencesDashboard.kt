@@ -61,13 +61,11 @@ import app.mellune.preferences2.firstCached
 import app.mellune.preferences2.preferenceManager2
 import app.mellune.ui.OverflowMenuGrouped
 import app.mellune.ui.m3e.M3EInfoCard
-import app.mellune.ui.preferences.components.AnnouncementPreference
 import app.mellune.ui.preferences.components.controls.PreferenceCategory
 import app.mellune.ui.preferences.components.layout.ClickableIcon
 import app.mellune.ui.preferences.components.layout.ExpandAndShrink
 import app.mellune.ui.preferences.components.layout.PreferenceGroup
 import app.mellune.ui.preferences.components.layout.PreferenceLayout
-import app.mellune.ui.preferences.data.liveinfo.SyncLiveInformation
 import app.mellune.ui.preferences.navigation.About
 import app.mellune.ui.preferences.navigation.AppDrawer
 import app.mellune.ui.preferences.navigation.BackupAndRestore
@@ -97,7 +95,6 @@ fun PreferencesDashboard(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    SyncLiveInformation()
     val prefs = preferenceManager()
     val prefs2 = preferenceManager2()
 
@@ -114,7 +111,6 @@ fun PreferencesDashboard(
         backArrowVisible = false,
         actions = { PreferencesOverflowMenu(currentRoute = currentRoute, onNavigate = onNavigate) },
     ) {
-        AnnouncementPreference()
 
         if (BuildConfig.APPLICATION_ID.contains("nightly") || BuildConfig.DEBUG) {
             PreferencesDebugWarning()
@@ -126,7 +122,6 @@ fun PreferencesDashboard(
             Spacer(modifier = Modifier.height(8.dp))
         }
 
-        val deckLayout = prefs2.deckLayout.getAdapter()
         PreferenceGroup {
             PreferenceCategory(
                 label = stringResource(R.string.general_label),
@@ -161,17 +156,13 @@ fun PreferencesDashboard(
                 isSelected = currentRoute is Dock,
             )
 
-            ExpandAndShrink(
-                visible = !deckLayout.state.value,
-            ) {
-                PreferenceCategory(
-                    label = stringResource(R.string.app_drawer_label),
-                    description = stringResource(R.string.app_drawer_description),
-                    iconResource = R.drawable.ic_apps,
-                    onNavigate = { onNavigate(AppDrawer) },
-                    isSelected = currentRoute is AppDrawer,
-                )
-            }
+            PreferenceCategory(
+                label = stringResource(R.string.app_drawer_label),
+                description = stringResource(R.string.app_drawer_description),
+                iconResource = R.drawable.ic_apps,
+                onNavigate = { onNavigate(AppDrawer) },
+                isSelected = currentRoute is AppDrawer,
+            )
 
             PreferenceCategory(
                 label = stringResource(R.string.search_bar_label),

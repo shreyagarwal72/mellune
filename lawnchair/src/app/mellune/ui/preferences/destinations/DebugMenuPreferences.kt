@@ -7,7 +7,6 @@ import android.util.Log
 import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.edit
@@ -25,8 +24,6 @@ import app.mellune.ui.preferences.components.controls.SwitchPreference
 import app.mellune.ui.preferences.components.controls.TextPreference
 import app.mellune.ui.preferences.components.layout.PreferenceGroup
 import app.mellune.ui.preferences.components.layout.PreferenceLayout
-import app.mellune.ui.preferences.data.liveinfo.liveInformationManager
-import app.mellune.ui.preferences.data.liveinfo.model.LiveInformation
 import app.mellune.ui.preferences.navigation.FeatureFlags
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.settings.SettingsActivity
@@ -36,7 +33,6 @@ import com.android.launcher3.util.OnboardingPrefs.HOME_BOUNCE_COUNT
 import com.android.launcher3.util.OnboardingPrefs.HOME_BOUNCE_SEEN
 import com.android.systemui.shared.system.BlurUtils
 import com.patrykmichalik.opto.domain.Preference
-import kotlinx.coroutines.launch
 
 // A screen to house unfinished preferences and debug flags
 @Composable
@@ -44,10 +40,8 @@ fun DebugMenuPreferences(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val coroutineScope = rememberCoroutineScope()
     val prefs = preferenceManager()
     val prefs2 = preferenceManager2()
-    val liveInfoManager = liveInformationManager()
     val flags = remember { prefs.debugFlags }
     val flags2 = remember { prefs2.debugFlags }
     val textFlags = remember { prefs2.textFlags }
@@ -91,23 +85,6 @@ fun DebugMenuPreferences(
                 ClickablePreference(
                     label = "Crash launcher",
                     onClick = { throw RuntimeException("User triggered crash") },
-                )
-                SwitchPreference(
-                    adapter = liveInfoManager.enabled.getAdapter(),
-                    label = "Enable live information",
-                )
-                TextPreference(
-                    adapter = liveInfoManager.endpoint.getAdapter(),
-                    label = "Live information endpoint",
-                )
-                ClickablePreference(
-                    label = "Reset live information",
-                    onClick = {
-                        coroutineScope.launch {
-                            liveInfoManager.liveInformation.set(LiveInformation())
-                            liveInfoManager.dismissedAnnouncementIds.set(emptySet())
-                        }
-                    },
                 )
             }
 

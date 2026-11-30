@@ -558,10 +558,6 @@ public abstract class DragController<T extends ActivityContext>
                     dropTarget.onDrop(mDragObject, mOptions);
                 }
                 accepted = true;
-                if (PreferenceCacheExtensionsKt.firstCached(pref2.getDeckLayout()) && dropTarget instanceof DeleteDropTarget &&
-                        isNeedCancelDrag(mDragObject.dragInfo)) {
-                    cancelDrag();
-                }
             }
 
             final View dropTargetAsView = dropTarget.getDropView();

@@ -119,14 +119,8 @@ public class DeleteDropTarget extends ButtonDropTarget {
         }
     }
 
-    private boolean isCanDrop(ItemInfo item){
-        return !(item.itemType == LauncherSettings.Favorites.ITEM_TYPE_APPLICATION ||
-                item.itemType == LauncherSettings.Favorites.ITEM_TYPE_FOLDER);
-    }
-
     private boolean canRemove(ItemInfo item) {
-        boolean isDeckLayoutFirst = PreferenceCacheExtensionsKt.firstCached(pref2.getDeckLayout());
-        return isDeckLayoutFirst ? isCanDrop(item) : item.id != ItemInfo.NO_ID;
+        return item.id != ItemInfo.NO_ID;
     }
 
     /**
@@ -169,8 +163,6 @@ public class DeleteDropTarget extends ButtonDropTarget {
         // because we already remove the drag view from the folder (if the drag originated from
         // a folder) in Folder.beginDrag()
         CharSequence announcement = getContext().getString(R.string.item_removed);
-        if (!PreferenceCacheExtensionsKt.firstCached(pref2.getDeckLayout())) {
-            mDropTargetHandler.onAccessibilityDelete(view, item, announcement);
-        }
+        mDropTargetHandler.onAccessibilityDelete(view, item, announcement);
     }
 }

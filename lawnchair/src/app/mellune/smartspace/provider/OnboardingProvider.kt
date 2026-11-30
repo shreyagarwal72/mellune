@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.drawable.Icon
-import androidx.core.content.edit
 import app.mellune.preferences.preferenceManager
 import app.mellune.smartspace.model.SmartspaceAction
 import app.mellune.smartspace.model.SmartspaceScores
@@ -115,23 +114,6 @@ class OnboardingProvider(context: Context) :
                         title = context.getString(R.string.onboarding_open_settings_title),
                         subtitle = context.getString(R.string.onboarding_open_settings_subtitle),
                         pendingIntent = lawnSettingsPendingIntent,
-                    ),
-                    score = SmartspaceScores.SCORE_ONBOARDING,
-                    featureType = SmartspaceTarget.FeatureType.FEATURE_ONBOARDING,
-                )
-            }
-
-            hasRecentlyUpgradedMajor() -> {
-                if (true) return null // pE-TODO(FeatureFlags): upgraded onboarding
-                prefs.edit { putInt(PREF_MELLUNE_MAJOR_VERSION, context.getApkVersionComparison().first[0]) }
-                SmartspaceTarget(
-                    id = "onboarding-upgrade",
-                    headerAction = SmartspaceAction(
-                        id = "onboarding-upgrade-action",
-                        icon = Icon.createWithResource(context, R.drawable.ic_lightbulb),
-                        title = context.getString(R.string.onboarding_major_upgrade_title),
-                        subtitle = context.getString(R.string.onboarding_major_upgrade_subtitle),
-                        pendingIntent = lawnOnboardingPendingIntent,
                     ),
                     score = SmartspaceScores.SCORE_ONBOARDING,
                     featureType = SmartspaceTarget.FeatureType.FEATURE_ONBOARDING,

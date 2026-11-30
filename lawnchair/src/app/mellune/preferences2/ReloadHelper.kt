@@ -47,7 +47,7 @@ class ReloadHelper(private val context: Context) {
         recreate()
     }
 
-    // This doesn't work, please migrate this to being a [ThemeManager] reload, as of right now the behaviour is defaulted to L3 that listens on prefs changes
+    // Icon theme changes are picked up by MelluneThemeManager; this only drops cached icons and reloads the model
     fun reloadIcons() {
         Executors.MODEL_EXECUTOR.execute {
             LauncherAppState.INSTANCE.get(context).iconCache.clearMemoryCache()

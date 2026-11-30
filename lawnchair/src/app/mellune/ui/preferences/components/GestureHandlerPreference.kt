@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import app.mellune.gestures.config.GestureHandlerConfig
 import app.mellune.gestures.config.GestureHandlerOption
 import app.mellune.gestures.config.buildConfigFrom
-import app.mellune.gestures.config.filterGestureHandlerOptions
+import app.mellune.gestures.config.gestureHandlerOptions
 import app.mellune.gestures.type.GestureType
 import app.mellune.gestures.ui.MelluneShortcutActivity
 import app.mellune.preferences.PreferenceAdapter
@@ -51,7 +51,6 @@ fun GestureHandlerPreference(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val bottomSheetHandler = LocalBottomSheetHandler.current
-    val prefs2 = preferenceManager2()
     val mMSDLPlayerWrapper = MSDLPlayerWrapper.INSTANCE.get(context)
 
     val currentConfig = adapter.state.value
@@ -63,8 +62,7 @@ fun GestureHandlerPreference(
         }
     }
 
-    val newOptions =
-        filterGestureHandlerOptions(deckLayoutEnabled = prefs2.deckLayout.getAdapter().state.value)
+    val newOptions = gestureHandlerOptions
 
     PreferenceTemplate(
         title = { Text(text = label) },

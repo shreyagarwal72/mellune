@@ -47,7 +47,6 @@ import app.mellune.ui.preferences.components.layout.PreferenceGroup
 import app.mellune.ui.preferences.components.layout.PreferenceLayout
 import app.mellune.ui.preferences.components.notificationDotsEnabled
 import app.mellune.ui.preferences.components.notificationServiceEnabled
-import app.mellune.ui.preferences.data.liveinfo.liveInformationManager
 import app.mellune.ui.preferences.destinations.icons.ThemedIconsState
 import app.mellune.ui.preferences.navigation.GeneralAdvancedIcons
 import app.mellune.ui.preferences.navigation.GeneralIconPack
@@ -62,7 +61,6 @@ fun GeneralPreferences(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = preferenceManager()
     val prefs2 = preferenceManager2()
-    val liveInfoManager = liveInformationManager()
     val iconPacks by LocalPreferenceInteractor.current.iconPacks.collectAsStateWithLifecycle()
     val themedIconsAdapter = prefs.themedIcons.getAdapter()
     val drawerThemedIconsAdapter = prefs.drawerThemedIcons.getAdapter()
@@ -106,11 +104,6 @@ fun GeneralPreferences(modifier: Modifier = Modifier) {
                     description = stringResource(id = R.string.auto_updater_description),
                 )
             }
-            SwitchPreference(
-                adapter = liveInfoManager.enabled.getAdapter(),
-                label = stringResource(id = R.string.live_information_label),
-                description = stringResource(id = R.string.live_information_description),
-            )
         }
         ExpandAndShrink(visible = prefs2.enableFontSelection.asState().value) {
             PreferenceGroup(heading = stringResource(id = R.string.font_label)) {

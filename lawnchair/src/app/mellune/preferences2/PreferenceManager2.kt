@@ -958,17 +958,6 @@ class PreferenceManager2 @Inject constructor(
         onSet = { reloadHelper.recreate() },
     )
 
-    val deckLayout = preference(
-        key = booleanPreferencesKey(name = "enable_lawn_deck"),
-        defaultValue = false,
-        onSet = { reloadHelper.restart() },
-    )
-
-    val showDeckLayout = preference(
-        key = booleanPreferencesKey(name = "show_deck_layout"),
-        defaultValue = false,
-    )
-
     val enableLabelInDock = preference(
         key = booleanPreferencesKey(name = "enable_label_dock"),
         defaultValue = false,
